@@ -1,0 +1,62 @@
+[
+  {
+    "call": "VOICE_TELUGU",
+    "heard": "అవును, చెప్పండి.",
+    "conf": 0.9,
+    "reply": "ధన్యవాదాలు. ఈసారి నా సలహా: 9 Saffola Gold 5 litre (గతసారి 17), 7 Livon Serum 50 ml (గతసారి 8), 5 Parachute Hair Cream 100 g (గతసారి 8), 7 Parachute Advansed Jasmine 200 ml (గతసారి 12). వీటిని పంపించమంటారా, లేక మీకు ఏమి కావాలో చెప్పండి?",
+    "stt_ms": 286,
+    "nlu_engine_ms": 364,
+    "tts_first_audio_ms": 305,
+    "e2e_ms": 959,
+    "said": "అవును, చెప్పండి",
+    "wer": 0.0
+  },
+  {
+    "call": "VOICE_TELUGU",
+    "heard": "Parachute 500 ml 4 పంపండి.",
+    "conf": 0.9,
+    "reply": "4 Parachute Coconut Oil 500 ml యాడ్ చేశాను. ఇంకేమైనా ఉందా?",
+    "stt_ms": 299,
+    "nlu_engine_ms": 448,
+    "tts_first_audio_ms": 817,
+    "e2e_ms": 1564,
+    "said": "పారాచూట్ 500 ml 4 పంపండి",
+    "wer": 0.33
+  },
+  {
+    "call": "VOICE_TELUGU",
+    "heard": "చాలు.",
+    "conf": 0.9,
+    "reply": "ఒక చిన్న సలహా: Livon మీ కస్టమర్లకు కూడా బాగా అమ్ముడవవచ్చు. Livon Serum 100 ml 3 యాడ్ చేయమంటారా?",
+    "stt_ms": 245,
+    "nlu_engine_ms": 354,
+    "tts_first_audio_ms": 1372,
+    "e2e_ms": 1972,
+    "said": "చాలు",
+    "wer": 0.0
+  },
+  {
+    "call": "VOICE_TELUGU",
+    "heard": "వద్దు.",
+    "conf": 0.9,
+    "reply": "ఒక్కసారి కన్ఫర్మ్ చేస్తాను: 4 Parachute Coconut Oil 500 ml. టోటల్ 704 రూపాయలు. ఆర్డర్ ప్లేస్ చేయమంటారా?",
+    "stt_ms": 349,
+    "nlu_engine_ms": 352,
+    "tts_first_audio_ms": 770,
+    "e2e_ms": 1471,
+    "said": "వద్దు",
+    "wer": 0.0
+  },
+  {
+    "call": "VOICE_TELUGU",
+    "heard": "సరే, order చేయండి.",
+    "conf": 0.9,
+    "reply": "థాంక్యూ, మీ ఆర్డర్ ప్లేస్ చేశాను. డెలివరీ నెక్స్ట్ డిస్ట్రిబ్యూటర్ బీట్‌తో వస్తుంది. గుడ్ బై!",
+    "stt_ms": 291,
+    "nlu_engine_ms": 380,
+    "tts_first_audio_ms": 367,
+    "e2e_ms": 1038,
+    "said": "సరే, ఆర్డర్ చేయండి",
+    "wer": 1.0
+  }
+]

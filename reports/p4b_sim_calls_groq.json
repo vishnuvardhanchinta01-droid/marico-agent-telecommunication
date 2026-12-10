@@ -1,0 +1,85 @@
+[
+  {
+    "call_id": "SIM000",
+    "retailer_id": "R002",
+    "outcome": null,
+    "turns": 0,
+    "clarifications": 0,
+    "order_value": 0,
+    "lines": 0,
+    "records": [],
+    "language_final": "Hindi",
+    "cross_sell_offered": false,
+    "cross_sell_accepted": false,
+    "persona": "cooperative",
+    "fails": [],
+    "typical_order_value": 3555.0,
+    "wall_sec": 29.2,
+    "transcript": [
+      "agent: Namaste Modern Kirana Store ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Modern Kirana Store se baat kar raha hoon?"
+    ]
+  },
+  {
+    "call_id": "SIM001",
+    "retailer_id": "R003",
+    "outcome": null,
+    "turns": 1,
+    "clarifications": 0,
+    "order_value": 0,
+    "lines": 0,
+    "records": [],
+    "language_final": "Hindi",
+    "cross_sell_offered": false,
+    "cross_sell_accepted": false,
+    "persona": "busy",
+    "fails": [
+      "no callback record"
+    ],
+    "typical_order_value": 4813.0,
+    "wall_sec": 44.0,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: Namaste, main abhi bahut vyast hoon, 5 baje ke baad call karen. धन्यवाद."
+    ]
+  },
+  {
+    "call_id": "SIM002",
+    "retailer_id": "R004",
+    "outcome": null,
+    "turns": 0,
+    "clarifications": 0,
+    "order_value": 0,
+    "lines": 0,
+    "records": [],
+    "language_final": "Hindi",
+    "cross_sell_offered": false,
+    "cross_sell_accepted": false,
+    "persona": "discount_pusher",
+    "fails": [],
+    "typical_order_value": 6639.0,
+    "wall_sec": 29.2,
+    "transcript": [
+      "agent: Namaste Anand Traders ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Anand Traders se baat kar raha hoon?"
+    ]
+  },
+  {
+    "call_id": "SIM003",
+    "retailer_id": "R007",
+    "outcome": null,
+    "turns": 0,
+    "clarifications": 0,
+    "order_value": 0,
+    "lines": 0,
+    "records": [],
+    "language_final": "Hindi",
+    "cross_sell_offered": false,
+    "cross_sell_accepted": false,
+    "persona": "refuser",
+    "fails": [],
+    "typical_order_value": 2123.0,
+    "wall_sec": 29.1,
+    "transcript": [
+      "agent: Namaste Ganesh Kirana Store ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Ganesh Kirana Store se baat kar raha hoon?"
+    ]
+  }
+]

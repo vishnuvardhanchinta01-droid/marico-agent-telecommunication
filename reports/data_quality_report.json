@@ -1,0 +1,112 @@
+{
+  "counts": {
+    "retailers": 100,
+    "skus": 20,
+    "purchase_history_rows": 1000,
+    "inventory_rows": 200,
+    "preference_rows": 100,
+    "scenarios": 19,
+    "distributors": 10
+  },
+  "readme": {
+    "Purpose": "Fictional data for the Marico AI telecalling build challenge. Not actual Marico data.",
+    "How to use": "Use the Retailer_Master, Product_Master, Purchase_History, Distributor_Inventory and Retailer_Preferences sheets to build a retailer-aware voice agent.",
+    "Order rule": "The agent must check distributor inventory, confirm SKU/pack/quantity, calculate the order value using distributor billing price, and obtain explicit retailer confirmation before creating an order.",
+    "Unit rule": "Quantities in Purchase_History and Distributor_Inventory are expressed in sellable units unless otherwise stated. Saffola Gold is represented as 1-litre packs; 10 litres = 10 units.",
+    "Inventory rule": "Available_Stock is the current synthetic stock snapshot. Do not recommend or accept a quantity greater than available stock.",
+    "Pricing rule": "Distributor_Billing_Price is the illustrative price used for order-value calculations. MRP is provided for reference only.",
+    "Contact rule": "Phone numbers are synthetic placeholders. ",
+    "Records": "100 retailers; 20 SKUs; 1,000 purchase-history rows; 100 distributor-SKU inventory rows; 100 preference rows; 20 test scenarios.",
+    "Important": "All names, phone numbers, prices, purchase records and inventory levels in this workbook are fictional and illustrative."
+  },
+  "stock_status": {
+    "Available": 141,
+    "Low stock": 43,
+    "Out of stock": 16
+  },
+  "issues": [
+    {
+      "check": "readme_count_mismatch",
+      "item": "inventory_rows",
+      "readme": 100,
+      "actual": 200
+    },
+    {
+      "check": "readme_count_mismatch",
+      "item": "scenarios",
+      "readme": 20,
+      "actual": 19
+    },
+    {
+      "check": "do_not_call",
+      "retailer": "R001",
+      "name": "Sharma Traders"
+    },
+    {
+      "check": "do_not_call",
+      "retailer": "R025",
+      "name": "Ganesh Daily Needs"
+    },
+    {
+      "check": "do_not_call",
+      "retailer": "R082",
+      "name": "Patel Super Store"
+    },
+    {
+      "check": "multiple_pack_sizes",
+      "product": "Parachute Coconut Oil",
+      "packs": [
+        "Parachute Coconut Oil 500 ml",
+        "Parachute Coconut Oil 200 ml",
+        "Parachute Coconut Oil 1 litre"
+      ]
+    },
+    {
+      "check": "multiple_pack_sizes",
+      "product": "Saffola Gold",
+      "packs": [
+        "Saffola Gold 1 litre",
+        "Saffola Gold 5 litre"
+      ]
+    },
+    {
+      "check": "multiple_pack_sizes",
+      "product": "Saffola Oats",
+      "packs": [
+        "Saffola Oats 500 g",
+        "Saffola Oats 1 kg"
+      ]
+    },
+    {
+      "check": "multiple_pack_sizes",
+      "product": "Livon Serum",
+      "packs": [
+        "Livon Serum 100 ml",
+        "Livon Serum 50 ml"
+      ]
+    },
+    {
+      "check": "multiple_pack_sizes",
+      "product": "Nihar Naturals Coconut Oil",
+      "packs": [
+        "Nihar Naturals Coconut Oil 200 ml",
+        "Nihar Naturals Coconut Oil 500 ml"
+      ]
+    },
+    {
+      "check": "no_box_conversion",
+      "detail": "No box/carton/case conversion in data; agent must clarify (CS07)"
+    },
+    {
+      "check": "moq_all_one",
+      "detail": "MOQ is 1 for every SKU"
+    },
+    {
+      "check": "stock_snapshot",
+      "dates": [
+        "2026-11-20"
+      ],
+      "provisional_rows": 200
+    }
+  ]
+}

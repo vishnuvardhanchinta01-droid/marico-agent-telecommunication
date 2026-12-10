@@ -1,0 +1,92 @@
+{
+  "call_id": "SAMPLE_ORDER",
+  "retailer_id": "R003",
+  "retailer_name": "Friends Provisions",
+  "distributor_id": "D001",
+  "language": "Hindi",
+  "outcome": "order_placed",
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "action": "greet"
+    },
+    {
+      "speaker": "retailer",
+      "text": "haan ji"
+    },
+    {
+      "speaker": "agent",
+      "text": "Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "action": "suggest"
+    },
+    {
+      "speaker": "retailer",
+      "text": "parachute 500 ml 15 aur parachute 200 ml 10 bhej do"
+    },
+    {
+      "speaker": "agent",
+      "text": "Theek hai, Parachute Coconut Oil 500 ml ke 15 note kar liye. Aur kuch?",
+      "action": "added"
+    },
+    {
+      "speaker": "agent",
+      "text": "Theek hai, Parachute Coconut Oil 200 ml ke 10 note kar liye. Aur kuch?",
+      "action": "added"
+    },
+    {
+      "speaker": "retailer",
+      "text": "bas"
+    },
+    {
+      "speaker": "agent",
+      "text": "Ek chhota suggestion: Livon bhi aapke customers ke liye achha rahega. Livon Serum 50 ml ke 3 bhi bhej doon?",
+      "action": "cross_sell"
+    },
+    {
+      "speaker": "retailer",
+      "text": "haan"
+    },
+    {
+      "speaker": "agent",
+      "text": "Order confirm kar loon: Parachute Coconut Oil 500 ml ke 15, Parachute Coconut Oil 200 ml ke 10, Livon Serum 50 ml ke 3. Total 3,732 rupaye. Kya main order place kar doon?",
+      "action": "readback"
+    },
+    {
+      "speaker": "retailer",
+      "text": "haan"
+    },
+    {
+      "speaker": "agent",
+      "text": "Dhanyavaad Friends Provisions ji, aapka order capture ho gaya hai. Delivery agle distributor beat mein hogi. Namaste!",
+      "action": "committed"
+    }
+  ],
+  "records": [],
+  "recommendations_offered": [
+    {
+      "sku": "P010",
+      "qty": 4,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~4; capped at 1.2x last (9) and stock"
+    },
+    {
+      "sku": "P009",
+      "qty": 7,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~6; capped at 1.2x last (18) and stock"
+    },
+    {
+      "sku": "P001",
+      "qty": 5,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~5; capped at 1.2x last (8) and stock"
+    },
+    {
+      "sku": "P006",
+      "qty": 5,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~5; capped at 1.2x last (11) and stock"
+    },
+    {
+      "sku": "P013",
+      "cross_sell": "cross_category"
+    }
+  ]
+}

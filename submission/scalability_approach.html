@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Marico GT Telecalling Agent · Scalability</title>
+<link rel="stylesheet" href="slides.css"></head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">Scalability approach · 1 of 3</div>
+  <h1>Pilot to 5 lakh retailers a day in four gated stages</h1>
+  <p class="lead">Each stage expands geography and languages only after its exit criteria are met. The prototype already separates everything that varies by region (language, distributor, stock, rules) from the engine.</p>
+  <table>
+    <tr><th style="width:15%">Stage</th><th style="width:27%">Geography &amp; languages</th><th>What gets built</th><th style="width:25%">Exit criteria</th></tr>
+    <tr><td><b>Pilot</b><br><span class="small">0–2 months · ~2,000 retailers</span></td><td>2 distributors in one Hindi state + 1 South state (Tamil or Telugu)</td><td>Real telephony on a declared A2P series; stock feed from the 2 DMSs; every call reviewed by a human QA team; native-speaker test set per language</td><td>Order accuracy ≥98% · opt-out &lt;2% · reply p50 &lt;1.5 s · zero over-stock orders</td></tr>
+    <tr><td><b>Prove</b><br><span class="small">2–4 months · ~20,000</span></td><td>Same 2 languages, ~10 distributors, matched control territories</td><td>Territory-level A/B against DSR-only coverage; SMS/WhatsApp order copy; escalations into the CRM queue</td><td>Incremental sell-in proven; cost per <i>incremental</i> order below target</td></tr>
+    <tr><td><b>Scale</b><br><span class="small">4–9 months · ~1 lakh/day</span></td><td>6 states, 5 languages (Hindi, Tamil, Telugu, Marathi, Gujarati: 75% of our sample)</td><td>Stateless call workers, queues per language × distributor, DMS adapters for the top systems, learned call-priority and cross-sell weights</td><td>50k+ calls/day stable; per-territory dashboards; QA sampling ≤5%</td></tr>
+    <tr><td><b>National</b><br><span class="small">9–18 months · 5 lakh/day</span></td><td>All states; 10 languages + English (Assamese voice when a provider supports it)</td><td>Multi-region deployment, second speech/LLM provider, credit-limit and delivery-slot checks, platform-level opt-out</td><td>5,000 concurrent calls at peak; unit cost ≤ ₹10/order</td></tr>
+  </table>
+  <div class="grid3" style="margin-top:14pt">
+    <div class="card tint"><h3>Why gated</h3><p>The risks at scale are not compute: they are stock-data quality, distributor delivery capacity, compliance and whether orders are incremental. Each gate tests one of them.</p></div>
+    <div class="card tint"><h3>Who it reaches</h3><p>Positioned as a channel between DSR visits and for outlets no one calls today (Marico's direct reach is ~1M of ~5.8M outlets), not a replacement for RETINA or the field force.</p></div>
+    <div class="card tint"><h3>What carries over unchanged</h3><p>The engine, guardrails, order schema and 23-scenario regression suite run identically at every stage, so each expansion is re-tested in minutes.</p></div>
+  </div>
+  <div class="foot"><span>Retailer counts per stage are planning assumptions</span><span>1 / 3</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Scalability approach · 2 of 3</div>
+  <h1>5 lakh calls a day = ~5,000 concurrent calls at peak</h1>
+  <div class="grid2" style="grid-template-columns: 1fr 1.55fr; margin-top:6pt; flex:1">
+    <div style="display:flex; flex-direction:column; gap:10pt">
+      <div class="card"><h3>Capacity math</h3><ul>
+        <li>5,00,000 calls × ~3 min = <b>25,000 call-hours a day</b></li>
+        <li>Even over 10 hours: ~2,500 concurrent calls</li>
+        <li>40% of retailers prefer 17:00–19:00 → ~2 lakh calls in 2 hours → <b>~5,000 concurrent at peak</b></li>
+        <li>No-answers and retries add dial capacity on top</li>
+        <li>Planning stays a batch job: 1.7 ms per 100 retailers today, no LLM</li></ul></div>
+      <div class="card warm"><h3>Contracted capacity (procurement, not R&amp;D)</h3><p>Concurrent telephony channels, streaming STT/TTS sessions and LLM throughput for the peak, with a second provider for each. In the prototype a provider outage already degrades to rule-based understanding instead of dropping the call.</p></div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9pt">
+      <div class="lane"><span class="tag">Production architecture</span>
+        <div class="flow" style="margin-bottom:9pt">
+          <div class="box"><b>Campaign scheduler</b>Nightly plan per distributor: eligibility, priority, stock allocation, briefs</div><div class="arrow">→</div>
+          <div class="box"><b>Queues</b>Partitioned by <b style="display:inline;font-size:10pt">language × distributor</b>; calling windows enforced</div><div class="arrow">→</div>
+          <div class="box"><b>Stateless call workers</b>Engine + state machine; scale by adding workers</div>
+        </div>
+        <div class="flow">
+          <div class="box llm"><b>Telephony</b>SIP / CPaaS, A2P series, VAD barge-in</div><div class="arrow">↔</div>
+          <div class="box llm"><b>Speech + LLM</b>Streaming STT/TTS, LLM; primary + fallback provider</div><div class="arrow">↔</div>
+          <div class="box"><b>Shared store</b>Session state + stock reservations, atomic decrement (e.g. Redis)</div><div class="arrow">→</div>
+          <div class="box out"><b>DMS adapters</b>Stock in near-real-time; order events out with idempotency key</div>
+        </div>
+      </div>
+      <div class="grid2" style="gap:9pt">
+        <div class="card cool"><h3>Consistency at scale</h3><p>Two calls wanting the last 20 units: stock is pre-allocated by priority in the plan, soft-reserved when it enters a cart, and decremented atomically on commit. Duplicate submissions are rejected by the idempotency key.</p></div>
+        <div class="card cool"><h3>Operate it</h3><p>Dashboards per language and territory: pass rate, latency, conversion, escalation, opt-out, complaint rate. Human QA samples calls; the 23-scenario suite gates every prompt or rule change.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Peak share (40.2% in 17:00–19:00) measured on the supplied retailer preferences</span><span>2 / 3</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Scalability approach · 3 of 3</div>
+  <h1>Languages and regions are configuration; cost stays a few rupees</h1>
+  <div class="grid2" style="grid-template-columns: 1fr 1.1fr; margin-top:6pt">
+    <div style="display:flex; flex-direction:column; gap:10pt">
+      <div class="card tint"><h3>Adding a language (done 8 times in the prototype)</h3><ul>
+        <li>Reply templates generated once and checked against English placeholders (₹0.1 per language), then reviewed by a native speaker</li>
+        <li>STT/TTS language code; language detected from the script of each utterance</li>
+        <li>Spoken-number and unit tests; native-speaker test set</li>
+        <li><b>No change to business rules or the engine</b>; brands, numbers and prices are filled by code, so they are never mistranslated</li></ul></div>
+      <div class="card"><h3>Adding a region or distributor</h3><ul>
+        <li>One DMS adapter per distributor system; new queue partition</li>
+        <li>Calling windows, caps, cool-off and cross-sell consent set per region in config</li>
+        <li>Mid-call language switch keeps the cart</li></ul></div>
+      <div class="card warm"><h3>Real bottlenecks, in order</h3><p>1 Distributor stock and order feeds on different DMS software · 2 Distributor delivery capacity · 3 Native-speaker QA per language · 4 Telecom compliance (A2P, consent for promotional content, DPDP).</p></div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9pt">
+      <table>
+        <tr><th>At 5 lakh calls a day</th><th class="num">Low</th><th class="num">Base</th><th class="num">High</th></tr>
+        <tr><td>Connected calls / day</td><td class="num">2.75 lakh</td><td class="num">3.5 lakh</td><td class="num">4 lakh</td></tr>
+        <tr><td>Orders / day</td><td class="num">55,000</td><td class="num">1,22,500</td><td class="num">1,80,000</td></tr>
+        <tr><td>AI cost per connected call (speech, AI, telephony, platform)</td><td class="num">₹5.00</td><td class="num">₹2.97</td><td class="num">₹2.00</td></tr>
+        <tr><td><b>AI cost per order</b></td><td class="num">₹27</td><td class="num"><b>₹9</b></td><td class="num">₹4.6</td></tr>
+        <tr><td>Human telecaller cost per order, same volume</td><td class="num">₹61</td><td class="num">₹41</td><td class="num">₹42</td></tr>
+        <tr><td>AI cost as % of order value</td><td class="num">1.1%</td><td class="num">0.3%</td><td class="num">0.1%</td></tr>
+        <tr><td>Running cost / day: AI vs ~5,000 telecallers</td><td class="num">₹15 vs 33 lakh</td><td class="num">₹11 vs 50 lakh</td><td class="num">₹8 vs 75 lakh</td></tr>
+        <tr><td>Net / month, counting new (incremental) sales only</td><td class="num">–₹2.9 cr</td><td class="num">₹3.4 cr</td><td class="num">₹25.8 cr</td></tr>
+      </table>
+      <p class="small"><b>Cost per order is the robust number.</b> Measured in the prototype: ₹1.47 voice + AI per call; simulated conversion 60% (model uses 20–50%); AOV ₹3,486. Only 1–4% of captured sell-in is counted as new, since an AI order may replace a DSR order. In the low case it does not pay back on new sales alone, which is why the A/B stage comes before scale.</p>
+
+    </div>
+  </div>
+  <div class="foot"><span>Model: scripts/business_impact.py → reports/business_impact.md (all assumptions listed)</span><span>3 / 3</span></div>
+</section>
+</body></html>

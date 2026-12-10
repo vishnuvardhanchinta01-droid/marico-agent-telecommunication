@@ -1,0 +1,74 @@
+{
+  "phase": "P4a_bakeoff_groq",
+  "generated_at": "2026-12-08T08:59:27+00:00",
+  "latency": {
+    "reply_wording": {
+      "n": 52,
+      "mean_ms": 0.054,
+      "p50_ms": 0.02,
+      "p95_ms": 0.062,
+      "max_ms": 1.584
+    },
+    "nlu_groq": {
+      "n": 29,
+      "mean_ms": 1172.374,
+      "p50_ms": 605.817,
+      "p95_ms": 1220.823,
+      "max_ms": 16449.162
+    },
+    "turn_understanding": {
+      "n": 29,
+      "mean_ms": 3122.114,
+      "p50_ms": 693.58,
+      "p95_ms": 7089.699,
+      "max_ms": 16450.442
+    },
+    "engine_and_dialogue": {
+      "n": 29,
+      "mean_ms": 0.736,
+      "p50_ms": 0.242,
+      "p95_ms": 2.65,
+      "max_ms": 3.205
+    },
+    "turn_total_text_mode": {
+      "n": 29,
+      "mean_ms": 3122.944,
+      "p50_ms": 693.998,
+      "p95_ms": 7090.68,
+      "max_ms": 16450.683
+    }
+  },
+  "cost": {
+    "lines": {},
+    "total_inr": 0.0,
+    "complete": true
+  },
+  "values": {
+    "tokens_nlu_groq": {
+      "in": 23862,
+      "out": 2204
+    },
+    "pass_official": "6/19",
+    "pass_all": "6/23",
+    "failed": [
+      "CS04",
+      "CS07",
+      "CS08",
+      "CS09",
+      "CS10",
+      "CS11",
+      "CS12",
+      "CS13",
+      "CS14",
+      "CS15",
+      "CS16",
+      "CS17",
+      "CS18",
+      "SP01",
+      "SP02",
+      "SP03",
+      "SP04"
+    ]
+  },
+  "notes": []
+}

@@ -1,0 +1,56 @@
+{
+  "phase": "P0_data",
+  "generated_at": "2026-12-08T04:11:26+00:00",
+  "latency": {
+    "load_workbook_and_join": {
+      "n": 5,
+      "mean_ms": 112.738,
+      "p50_ms": 80.083,
+      "p95_ms": 212.654,
+      "max_ms": 244.722
+    },
+    "validate": {
+      "n": 1,
+      "mean_ms": 0.407,
+      "p50_ms": 0.407,
+      "p95_ms": 0.407,
+      "max_ms": 0.407
+    }
+  },
+  "cost": {
+    "lines": {},
+    "total_inr": 0.0,
+    "complete": true
+  },
+  "values": {
+    "row_counts": {
+      "retailers": 100,
+      "skus": 20,
+      "purchase_history_rows": 1000,
+      "inventory_rows": 200,
+      "preference_rows": 100,
+      "scenarios": 19,
+      "distributors": 10
+    },
+    "stock_status": {
+      "Available": 141,
+      "Low stock": 43,
+      "Out of stock": 16
+    },
+    "issues_found": 13,
+    "issue_types": [
+      "do_not_call",
+      "moq_all_one",
+      "multiple_pack_sizes",
+      "no_box_conversion",
+      "readme_count_mismatch",
+      "stock_snapshot"
+    ],
+    "dnc_retailers": [
+      "R001",
+      "R025",
+      "R082"
+    ]
+  },
+  "notes": []
+}

@@ -1,0 +1,80 @@
+{
+  "phase": "P2_order_engine",
+  "generated_at": "2026-12-08T04:11:27+00:00",
+  "latency": {
+    "resolve_mention": {
+      "n": 2000,
+      "mean_ms": 0.126,
+      "p50_ms": 0.121,
+      "p95_ms": 0.148,
+      "max_ms": 2.898
+    },
+    "convert_units": {
+      "n": 2000,
+      "mean_ms": 0.001,
+      "p50_ms": 0.001,
+      "p95_ms": 0.002,
+      "max_ms": 0.021
+    },
+    "set_line_policy_and_reserve": {
+      "n": 9015,
+      "mean_ms": 0.002,
+      "p50_ms": 0.001,
+      "p95_ms": 0.006,
+      "max_ms": 0.051
+    },
+    "readback": {
+      "n": 3000,
+      "mean_ms": 0.004,
+      "p50_ms": 0.003,
+      "p95_ms": 0.006,
+      "max_ms": 0.056
+    },
+    "commit": {
+      "n": 3000,
+      "mean_ms": 0.01,
+      "p50_ms": 0.0,
+      "p95_ms": 0.053,
+      "max_ms": 2.226
+    }
+  },
+  "cost": {
+    "lines": {},
+    "total_inr": 0.0,
+    "complete": true
+  },
+  "values": {
+    "stress_run": {
+      "carts": 3000,
+      "orders": 511,
+      "price_violations": 0,
+      "stale_readback_blocked": 253,
+      "no_yes_blocked": 475,
+      "duplicates_blocked": 511
+    },
+    "policy_actions_seen": {
+      "needs_confirmation": 178,
+      "accept": 1231,
+      "cap": 5458,
+      "out_of_stock": 2148
+    },
+    "oversold_distributor_sku_pairs": 0,
+    "over_stock_orders": 0,
+    "wrong_price_lines": 0,
+    "engine_scenario_checks": {
+      "CS03_out_of_stock_alternative": true,
+      "CS04_CS17_latest_qty_only": true,
+      "CS07_box_clarified": true,
+      "CS08_no_discount_path": true,
+      "CS11_vague_qty_clarified": true,
+      "CS12_small_bottle_clarified": true,
+      "CS13_capped_at_stock": true,
+      "CS14_relevant_cross_sell": true
+    },
+    "engine_scenario_pass": "8/8",
+    "retailers_with_valid_in_stock_cross_sell": "61/97"
+  },
+  "notes": [
+    "Engine operations run in-process in well under a millisecond, so the voice latency budget (p50 < 1.5 s) is left for STT, LLM and TTS."
+  ]
+}

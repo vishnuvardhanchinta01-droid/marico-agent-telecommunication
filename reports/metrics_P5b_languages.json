@@ -1,0 +1,90 @@
+{
+  "phase": "P5b_languages",
+  "generated_at": "2026-12-09T02:10:03+00:00",
+  "latency": {
+    "reply_wording": {
+      "n": 21,
+      "mean_ms": 0.066,
+      "p50_ms": 0.069,
+      "p95_ms": 0.104,
+      "max_ms": 0.131
+    },
+    "nlu_sarvam": {
+      "n": 18,
+      "mean_ms": 320.265,
+      "p50_ms": 306.859,
+      "p95_ms": 400.631,
+      "max_ms": 422.688
+    },
+    "turn_understanding": {
+      "n": 18,
+      "mean_ms": 322.321,
+      "p50_ms": 310.176,
+      "p95_ms": 402.901,
+      "max_ms": 424.593
+    },
+    "engine_and_dialogue": {
+      "n": 18,
+      "mean_ms": 0.747,
+      "p50_ms": 0.27,
+      "p95_ms": 3.034,
+      "max_ms": 3.413
+    },
+    "turn_total_text_mode": {
+      "n": 18,
+      "mean_ms": 323.129,
+      "p50_ms": 310.425,
+      "p95_ms": 403.548,
+      "max_ms": 425.301
+    }
+  },
+  "cost": {
+    "lines": {
+      "llm_per_1k_input_tokens": {
+        "usage": 16116,
+        "price_inr": 0.01,
+        "cost_inr": 0.1612
+      },
+      "llm_per_1k_output_tokens": {
+        "usage": 1158,
+        "price_inr": 0.025,
+        "cost_inr": 0.029
+      }
+    },
+    "total_inr": 0.1901,
+    "complete": true
+  },
+  "values": {
+    "tokens_nlu_sarvam": {
+      "in": 16116,
+      "out": 1158
+    },
+    "text_results": {
+      "Tamil": {
+        "outcome": "order_placed",
+        "lines": {
+          "P001": 6
+        },
+        "pass": true,
+        "lang_final": "Tamil"
+      },
+      "Telugu": {
+        "outcome": "order_placed",
+        "lines": {
+          "P001": 6
+        },
+        "pass": true,
+        "lang_final": "Telugu"
+      },
+      "Gujarati": {
+        "outcome": "order_placed",
+        "lines": {
+          "P001": 6
+        },
+        "pass": true,
+        "lang_final": "Gujarati"
+      }
+    }
+  },
+  "notes": []
+}

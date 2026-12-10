@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marico GT Telecalling Agent · Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e5e7eb;
+          --brand:#0b6e4f; --brand2:#e8f4ef; --warn:#b45309; --warnbg:#fef3c7; --bad:#b91c1c; --badbg:#fee2e2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:16px; padding:10px 18px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; }
+  header .sub { color:var(--muted); font-size:12px; }
+  .grid { display:grid; grid-template-columns: 320px 1fr 380px; gap:12px; padding:12px; height:calc(100vh - 52px); }
+  .col { display:flex; flex-direction:column; gap:12px; min-height:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; }
+  select, input[type=text], button { font:inherit; }
+  select, input[type=text] { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:7px; background:#fff; }
+  button { padding:7px 12px; border-radius:7px; border:1px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--brand); }
+  button:disabled { opacity:.45; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row > * { flex:none; }
+  .grow { flex:1 !important; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+  .seg button { border:0; border-radius:0; background:#fff; color:var(--ink); padding:6px 10px; }
+  .seg button.on { background:var(--brand); color:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:4px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .chat { flex:1; overflow:auto; display:flex; flex-direction:column; gap:8px; padding:4px; }
+  .msg { max-width:78%; padding:8px 11px; border-radius:12px; white-space:pre-wrap; }
+  .agent { background:var(--brand2); align-self:flex-start; border-bottom-left-radius:3px; }
+  .retailer { background:#eef2ff; align-self:flex-end; border-bottom-right-radius:3px; }
+  .system { align-self:center; color:var(--muted); font-size:12px; }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:99px; background:var(--line); color:var(--ink); margin:0 4px 4px 0; }
+  .tag.ok { background:var(--brand2); color:var(--brand); }
+  .tag.warn { background:var(--warnbg); color:var(--warn); }
+  .tag.bad { background:var(--badbg); color:var(--bad); }
+  .meta { color:var(--muted); font-size:12px; }
+  pre { margin:0; font-size:11.5px; max-height:220px; overflow:auto; background:#0f172a; color:#e2e8f0; padding:10px; border-radius:8px; }
+  .kpi { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .kpi div { background:var(--bg); border-radius:8px; padding:6px 8px; }
+  .kpi b { display:block; font-size:16px; font-variant-numeric:tabular-nums; }
+  .mic { width:46px; height:38px; padding:0; font-size:18px; }
+  .mic.rec { background:var(--bad); border-color:var(--bad); }
+  .scroll { overflow:auto; min-height:0; }
+  #err { color:var(--bad); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Marico GT Telecalling Agent</h1>
+  <nav><a href="/" style="color:#0b6e4f;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:7px;background:#e8f4ef">Demo</a><a href="/harness" style="color:#6b7280;text-decoration:none;padding:6px 10px">Test harness</a></nav>
+  <span class="sub">Code makes every business decision · the language model only understands and phrases</span>
+  <span class="grow"></span>
+  <span class="seg" id="modeSeg"><button data-m="offline" class="on">Offline (no API)</button><button data-m="live">Live (Sarvam)</button></span>
+</header>
+
+<div class="grid">
+  <!-- LEFT: pick + brief -->
+  <div class="col">
+    <div class="card">
+      <h2>Call a retailer</h2>
+      <select id="ret"></select>
+      <div class="row" style="margin-top:8px"><button id="startBtn" class="grow">Start call</button><button id="hangBtn" class="ghost" title="Simulate a dropped line: nothing unconfirmed is placed, a callback keeps the cart">Hang up</button></div>
+    </div>
+    <div class="card">
+      <h2>Replay a scenario (offline, free)</h2>
+      <select id="scen"></select>
+      <div class="row" style="margin-top:8px"><button id="replayBtn" class="ghost grow">Replay</button><span id="replayRes"></span></div>
+    </div>
+    <div class="card scroll grow" style="flex:1">
+      <h2>Pre-call brief</h2>
+      <div id="brief" class="meta">Start a call to see why this retailer is called and what to suggest.</div>
+    </div>
+  </div>
+
+  <!-- CENTRE: conversation -->
+  <div class="col">
+    <div class="card" style="flex:1; display:flex; flex-direction:column; min-height:0">
+      <div class="row" style="margin-bottom:6px">
+        <h2 class="grow" style="margin:0">Conversation</h2>
+        <span id="langTag" class="tag"></span><span id="stateTag" class="tag"></span>
+      </div>
+      <div id="chat" class="chat"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="micBtn" class="mic" title="Live mode: click and speak; it sends when you pause. Clicking while the agent talks stops it (barge-in)." disabled>🎙</button>
+        <input id="say" type="text" class="grow" placeholder="Type what the retailer says, e.g. parachute 500 ml 10 bhej do" disabled>
+        <button id="sendBtn" disabled>Send</button>
+      </div>
+      <div class="row meta" style="margin-top:6px"><label><input type="checkbox" id="speakChk" checked> Speak agent replies</label><label style="margin-left:10px" title="Off (default): click the mic, speak, click again to send. On: the mic opens after the agent speaks and sends after you pause for about 2 seconds."><input type="checkbox" id="handsChk"> Hands-free</label><span id="voiceState" class="tag" style="margin-left:10px"></span><span class="grow"></span><span id="err"></span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: engine view -->
+  <div class="col scroll">
+    <div class="card">
+      <h2>This call</h2>
+      <div class="kpi">
+        <div><span class="meta">Last turn</span><b id="kLat">–</b></div>
+        <div><span class="meta">API cost</span><b id="kCost">₹0.00</b></div>
+        <div><span class="meta">Cart</span><b id="kCart">₹0</b></div>
+      </div>
+      <div id="latDetail" class="meta" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h2>Cart · checked against distributor stock</h2>
+      <div id="cart" class="meta">Empty</div>
+    </div>
+    <div class="card">
+      <h2>Rules that fired</h2>
+      <div id="checks" class="meta">None yet</div>
+    </div>
+    <div class="card">
+      <h2>Cross-sell · records</h2>
+      <div id="xs" class="meta"></div>
+      <div id="records" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h2>Order JSON (written only after read-back + explicit yes)</h2>
+      <pre id="order">No order yet</pre>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let mode = "offline", call = null, busy = false, rec = null, chunks = [], audioEl = null;
+const inr = x => "₹" + Math.round(x).toLocaleString("en-IN");
+
+async function api(path, body, raw) {
+  const opt = body === undefined ? {} : raw ? {method:"POST", body} :
+      {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)};
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+function esc(s) { return String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function setBusy(b) { busy = b; ["sendBtn","say"].forEach(i => $(i).disabled = b || !call || call.state === "closed");
+  $("micBtn").disabled = b || !call || call.state === "closed" || mode !== "live"; }
+
+async function init() {
+  const rs = await api("/api/retailers");
+  $("ret").innerHTML = rs.map(r => `<option value="${r.rid}">${r.rid} · ${esc(r.name)} · ${r.language} · ${r.segment}${r.dnc ? " · DO NOT CALL" : ""}</option>`).join("");
+  $("ret").value = "R003";
+  const ss = await api("/api/scenarios");
+  $("scen").innerHTML = ss.map(s => `<option value="${s.sid}">${s.sid} · ${esc(s.name)}</option>`).join("");
+}
+
+let idleTimer = null;
+function vstate(t) { $("voiceState").textContent = t || ""; $("voiceState").style.display = t ? "" : "none"; }
+function armSilence() {          // live voice: 15 s with no answer AFTER the agent finished speaking
+  clearTimeout(idleTimer);
+  if (mode !== "live" || !call || call.state === "closed") return;
+  idleTimer = setTimeout(async () => {
+    if (busy || speaking || listening || !call || call.state === "closed") return;
+    render(await api("/api/silence", {call_id: call.call_id, seconds: 15}));
+    speakView(call);
+  }, 15000);
+}
+function render(v) {
+  call = v;
+  $("chat").innerHTML = v.transcript.map(t => `<div class="msg ${t.speaker}">${esc(t.text)}</div>`).join("");
+  $("chat").scrollTop = 1e9;
+  $("langTag").textContent = v.language;
+  $("stateTag").textContent = v.state + (v.outcome ? " · " + v.outcome : "") + (v.pending && v.state !== "closed" ? " · waiting: " + v.pending : "");
+  $("stateTag").className = "tag " + (v.outcome === "order_placed" ? "ok" : v.outcome ? "warn" : "");
+  const b = v.brief;
+  $("brief").innerHTML = `<div><b>${esc(b.retailer_name)}</b> · ${esc(b.city)} · ${b.language} · ${b.segment}</div>
+    <div class="meta">Distributor ${b.distributor_id} · window ${b.calling_window} · typical order ${inr(b.typical_order_value)}</div>
+    <table style="margin-top:6px"><tr><th>Suggest</th><th class="n">Qty</th><th class="n">Last</th><th class="n">Stock</th></tr>
+    ${b.lines.map(l => `<tr title="${esc(l.reason)}"><td>${esc(l.label)}</td><td class="n">${l.suggested_qty}</td><td class="n">${l.last_qty}</td><td class="n">${v.stock[l.sku] ?? "–"}</td></tr>`).join("")}</table>
+    <div class="meta" style="margin-top:4px">Basket ${inr(b.basket_value)} (capped near typical order). Hover a row for the reason.</div>
+    ${b.cross_sell ? `<div class="meta" style="margin-top:4px">Cross-sell candidate: ${esc(b.cross_sell.label || b.cross_sell.sku)} (${b.cross_sell.mechanic})</div>` : ""}`;
+  $("cart").innerHTML = v.cart.length ? `<table><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Stock left</th></tr>
+    ${v.cart.map(c => `<tr><td>${esc(c.label)}</td><td class="n">${c.qty}</td><td class="n">${inr(c.price)}</td><td class="n">${c.available}</td></tr>`).join("")}
+    <tr><td><b>Total</b></td><td></td><td class="n"><b>${inr(v.cart_total)}</b></td><td></td></tr></table>` : "Empty";
+  $("checks").innerHTML = v.checks.length ? v.checks.map(c => `<span class="tag ${/Stock|stock|Escal|Discount|Complaint/.test(c.what) ? "warn" : ""}">${esc(c.what)}</span>`).join("") : "None yet";
+  const x = v.cross_sell;
+  $("xs").innerHTML = `Cross-sell attempts ${x.attempts}/1${x.refused ? " · refused (no more offers)" : ""}` +
+      (v.signals.length ? ` · signals: ${v.signals.join(", ")}` : "");
+  $("records").innerHTML = v.records.map(r => `<span class="tag ${r.type === "order" ? "ok" : "warn"}" title="${esc(JSON.stringify(r))}">${r.type}</span>`).join("");
+  $("order").textContent = v.order ? JSON.stringify(v.order, null, 2) : "No order yet";
+  $("kCart").textContent = inr(v.cart_total);
+  $("kCost").textContent = "₹" + (v.cost_inr || 0).toFixed(2);
+  const L = v.latency || {};
+  $("kLat").textContent = L.e2e_ms ? (L.e2e_ms / 1000).toFixed(2) + " s" : L.engine_ms != null ? L.engine_ms + " ms" : "–";
+  $("latDetail").textContent = L.e2e_ms ? `speech-to-text ${L.stt_ms} ms · understand + rules ${L.engine_ms} ms · speech ${L.tts_ms} ms` :
+      L.engine_ms != null ? `understand + rules ${L.engine_ms} ms (${v.mode} mode, text)` : "";
+  if (v.llm_outage) $("err").textContent = "Live LLM unavailable, using rule-based understanding: " + v.llm_outage;
+  setBusy(false);
+}
+
+// ---- speaking: first piece plays at once, the rest are fetched in parallel and queued
+let speaking = false, playToken = 0;
+function stopSpeaking() { playToken++; speaking = false; if (audioEl) { audioEl.pause(); audioEl = null; } }
+function playOne(b64, token) {
+  return new Promise(res => {
+    if (!b64 || token !== playToken) return res();
+    audioEl = new Audio("data:audio/wav;base64," + b64);
+    audioEl.onended = audioEl.onerror = () => res();
+    audioEl.play().catch(() => res());
+  });
+}
+async function speakView(v, firstAudio) {
+  const chunks = v.chunks || [];
+  const voiceOn = mode === "live" && $("speakChk").checked;
+  if (!voiceOn || !chunks.length) { afterAgent(v); return; }
+  stopSpeaking(); const token = playToken; speaking = true; vstate("Speaking…");
+  const jobs = chunks.map((c, i) => i === 0 && firstAudio ? Promise.resolve(firstAudio) :
+      api("/api/speak", {call_id: v.call_id, text: c}).then(r => r.audio).catch(() => ""));
+  for (const j of jobs) { const a = await j; if (token !== playToken) return; await playOne(a, token); }
+  if (token !== playToken) return;
+  speaking = false; afterAgent(v);
+}
+function afterAgent(v) {        // agent done talking: start the silence clock, open the mic if hands-free
+  vstate("");
+  if (!call || call.state === "closed" || mode !== "live") return;
+  armSilence();
+  if ($("handsChk").checked && !listening) startListening();
+}
+
+// ---- listening: mic stays open for the call; stops by itself ~0.8 s after you stop talking
+let stream = null, listening = false, vad = null;
+async function getStream() {
+  if (!stream || stream.getTracks().every(t => t.readyState === "ended"))
+    stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+  return stream;
+}
+async function startListening() {
+  if (listening) return;
+  const why = !call ? "Start a call first." : call.state === "closed" ? "This call has ended. Start a new call." :
+      mode !== "live" ? "The mic works in Live mode: click Live, then Start call. In Offline mode, type in the box." :
+      busy ? "Still working on your last answer… try again in a second." : "";
+  if (why) { $("err").textContent = why; return; }
+  try {
+    const st = await getStream();
+    chunks = []; rec = new MediaRecorder(st); listening = true;
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = onRecStop;
+    rec.start(250); $("micBtn").classList.add("rec");
+    vstate($("handsChk").checked ? "Listening… (sends after a pause)" : "Listening… click 🎙 again to send");
+    // voice-activity check. Push-to-talk (default): nothing is sent until you click again.
+    // Hands-free: calibrate on 300 ms of room noise, wait for real speech, then send after
+    // 1.8 s of quiet (shopkeepers pause mid-sentence), never before 1 s of speech.
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(st).connect(an);
+    const buf = new Uint8Array(an.fftSize), t0 = performance.now(), auto = $("handsChk").checked;
+    let floor = 0, nCal = 0, thr = 6, speechMs = 0, firstSpeech = 0, quietSince = 0, last = t0;
+    vad = setInterval(() => {
+      an.getByteTimeDomainData(buf);
+      let sum = 0; for (const x of buf) sum += (x - 128) ** 2;
+      const rms = Math.sqrt(sum / buf.length), now = performance.now(), dt = now - last; last = now;
+      if (now - t0 < 300) { floor += rms; nCal++; return; }
+      if (nCal) { thr = Math.max(4, (floor / nCal) * 2.5 + 2); nCal = 0; }
+      const loud = rms > thr;
+      if (loud) { speechMs += dt; quietSince = 0; if (!firstSpeech) firstSpeech = now; }
+      else if (firstSpeech && !quietSince) quietSince = now;
+      if (!auto) { if (now - t0 > 30000) stopListening(true); return; }       // push-to-talk: you decide
+      const spoke = speechMs > 250 && firstSpeech && now - firstSpeech > 1000;
+      if (spoke && quietSince && now - quietSince > 1800) stopListening(true);
+      else if (!firstSpeech && now - t0 > 15000) { rec._noSpeech = true; stopListening(false); }
+      else if (now - t0 > 30000) stopListening(true);
+    }, 50);
+    rec._ctx = ctx;
+  } catch (e) { listening = false; $("err").textContent = "Microphone: " + e.message; vstate(""); }
+}
+function stopListening(send = true) {
+  clearInterval(vad); vad = null;
+  if (!rec || rec.state !== "recording") { listening = false; return; }
+  rec._send = send; rec.stop();
+}
+function onRecStop() {
+  listening = false; $("micBtn").classList.remove("rec");
+  try { rec._ctx && rec._ctx.close(); } catch (e) {}
+  if (rec._noSpeech && call && call.state !== "closed") {          // nobody answered for 15 s
+    vstate(""); api("/api/silence", {call_id: call.call_id, seconds: 15}).then(v => { render(v); speakView(v); });
+    return;
+  }
+  if (!rec._send || !chunks.length) {
+    if (rec._send) $("err").textContent = "No audio was recorded. Check the mic permission and try again.";
+    vstate(""); armSilence(); return;
+  }
+  vstate("Thinking…"); clearTimeout(idleTimer);
+  guarded(async () => {
+    const blob = new Blob(chunks, {type: rec.mimeType || "audio/webm"});
+    const ext = (rec.mimeType || "").includes("mp4") ? "m4a" : "webm";
+    const v = await api(`/api/voice?call_id=${call.call_id}&filename=turn.${ext}`, blob, true);
+    render(v);
+    if (v.notice) { $("err").textContent = v.notice; vstate(""); return; }
+    vstate("Heard: " + v.heard);
+    if (!v.reply) $("err").textContent = "No reply for that turn (the call may have ended).";
+    speakView(v, v.audio);
+  });
+}
+
+async function guarded(fn) {
+  if (busy) { $("err").textContent = "Still working on the last turn. Please say that again in a second."; vstate(""); return; }
+  setBusy(true); $("err").textContent = "";
+  try { await fn(); } catch (e) { $("err").textContent = "Error: " + e.message + " (try again)"; setBusy(false); vstate(""); }
+}
+
+$("modeSeg").onclick = e => {
+  const m = e.target.dataset.m; if (!m) return;
+  mode = m; [...$("modeSeg").children].forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  setBusy(false);
+};
+$("startBtn").onclick = () => guarded(async () => {
+  $("replayRes").textContent = ""; stopSpeaking(); stopListening(false);
+  if (mode === "live") await getStream().catch(e => $("err").textContent = "Microphone: " + e.message);
+  const v = await api("/api/start", {rid: $("ret").value, mode});
+  render(v); speakView(v);
+});
+async function sendText() {
+  const text = $("say").value.trim(); if (!text || !call) return;
+  stopSpeaking(); stopListening(false); clearTimeout(idleTimer);
+  await guarded(async () => {
+    $("say").value = "";
+    const v = await api("/api/turn", {call_id: call.call_id, text});
+    render(v); speakView(v);
+  });
+}
+$("sendBtn").onclick = sendText;
+$("say").onkeydown = e => { if (e.key === "Enter") sendText(); };
+
+$("hangBtn").onclick = () => call && guarded(async () => {
+  stopSpeaking(); stopListening(false); clearTimeout(idleTimer);
+  render(await api("/api/hangup", {call_id: call.call_id})); vstate("");
+});
+$("micBtn").onclick = () => {
+  clearTimeout(idleTimer);
+  if (listening) { stopListening(true); return; }   // click again = send now
+  stopSpeaking();                                     // barge-in: talking stops the agent
+  startListening();
+};
+
+$("replayBtn").onclick = () => guarded(async () => {
+  const r = await api("/api/replay", {sid: $("scen").value});
+  $("replayRes").innerHTML = "";
+  for (const step of r.steps) { render(step); setBusy(true); await new Promise(res => setTimeout(res, 650)); }
+  setBusy(false);
+  $("replayRes").innerHTML = `<span class="tag ${r.pass ? "ok" : "bad"}">${r.pass ? "PASS" : "FAIL"}</span>`;
+});
+
+init().catch(e => $("err").textContent = e.message);
+</script>
+</body>
+</html>

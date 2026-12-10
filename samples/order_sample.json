@@ -1,0 +1,38 @@
+{
+  "order_id": "ORD-SAMPLE_ORDER",
+  "call_id": "SAMPLE_ORDER",
+  "retailer_id": "R003",
+  "distributor_id": "D001",
+  "timestamp": "2026-12-10T12:08:33+00:00",
+  "language": "Hindi",
+  "lines": [
+    {
+      "sku": "P001",
+      "product": "Parachute Coconut Oil 500 ml",
+      "quantity": 15,
+      "unit": "piece",
+      "unit_price_inr": 176.0,
+      "line_value_inr": 2640.0
+    },
+    {
+      "sku": "P002",
+      "product": "Parachute Coconut Oil 200 ml",
+      "quantity": 10,
+      "unit": "piece",
+      "unit_price_inr": 84.0,
+      "line_value_inr": 840.0
+    },
+    {
+      "sku": "P013",
+      "product": "Livon Serum 50 ml",
+      "quantity": 3,
+      "unit": "piece",
+      "unit_price_inr": 84.0,
+      "line_value_inr": 252.0
+    }
+  ],
+  "order_value_inr": 3732.0,
+  "confirmation_status": "confirmed",
+  "stock_freshness": "provisional",
+  "idempotency_key": "8cfa9c4e78c2a61f2bf89438"
+}

@@ -1,0 +1,65 @@
+{
+  "call_id": "SAMPLE_CALLBACK",
+  "retailer_id": "R003",
+  "retailer_name": "Friends Provisions",
+  "distributor_id": "D001",
+  "language": "Hindi",
+  "outcome": "callback",
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "action": "greet"
+    },
+    {
+      "speaker": "retailer",
+      "text": "haan"
+    },
+    {
+      "speaker": "agent",
+      "text": "Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "action": "suggest"
+    },
+    {
+      "speaker": "retailer",
+      "text": "abhi order nahi, kal call karna"
+    },
+    {
+      "speaker": "agent",
+      "text": "Koi baat nahi, main thodi der baad phir call karunga. Dhanyavaad!",
+      "action": "callback"
+    }
+  ],
+  "records": [
+    {
+      "type": "callback",
+      "retailer_id": "R003",
+      "call_id": "SAMPLE_CALLBACK",
+      "created_at": "2026-12-10T12:08:33+00:00",
+      "when": "later today",
+      "window": "15:00-17:00"
+    }
+  ],
+  "recommendations_offered": [
+    {
+      "sku": "P010",
+      "qty": 4,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~4; capped at 1.2x last (9) and stock"
+    },
+    {
+      "sku": "P009",
+      "qty": 7,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~6; capped at 1.2x last (18) and stock"
+    },
+    {
+      "sku": "P001",
+      "qty": 5,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~5; capped at 1.2x last (8) and stock"
+    },
+    {
+      "sku": "P006",
+      "qty": 5,
+      "reason": "~0 left, 0 days cover; cycle 12d needs ~5; capped at 1.2x last (11) and stock"
+    }
+  ]
+}

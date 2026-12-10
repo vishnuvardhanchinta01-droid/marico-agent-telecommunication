@@ -1,0 +1,124 @@
+{
+  "phase": "P5_voice_Tamil",
+  "generated_at": "2026-12-09T02:11:30+00:00",
+  "latency": {
+    "reply_wording": {
+      "n": 6,
+      "mean_ms": 0.077,
+      "p50_ms": 0.069,
+      "p95_ms": 0.102,
+      "max_ms": 0.104
+    },
+    "tts_sarvam": {
+      "n": 14,
+      "mean_ms": 677.636,
+      "p50_ms": 707.949,
+      "p95_ms": 1063.577,
+      "max_ms": 1126.706
+    },
+    "stt_sarvam": {
+      "n": 5,
+      "mean_ms": 279.226,
+      "p50_ms": 284.492,
+      "p95_ms": 334.149,
+      "max_ms": 343.792
+    },
+    "nlu_sarvam": {
+      "n": 5,
+      "mean_ms": 346.347,
+      "p50_ms": 351.706,
+      "p95_ms": 370.882,
+      "max_ms": 374.487
+    },
+    "turn_understanding": {
+      "n": 5,
+      "mean_ms": 350.768,
+      "p50_ms": 358.604,
+      "p95_ms": 374.732,
+      "max_ms": 376.368
+    },
+    "engine_and_dialogue": {
+      "n": 5,
+      "mean_ms": 0.787,
+      "p50_ms": 0.293,
+      "p95_ms": 2.399,
+      "max_ms": 2.877
+    },
+    "turn_total_text_mode": {
+      "n": 5,
+      "mean_ms": 351.616,
+      "p50_ms": 359.154,
+      "p95_ms": 377.117,
+      "max_ms": 379.312
+    },
+    "turn_understand_and_engine": {
+      "n": 5,
+      "mean_ms": 351.643,
+      "p50_ms": 359.186,
+      "p95_ms": 377.146,
+      "max_ms": 379.342
+    },
+    "tts_first_audio": {
+      "n": 5,
+      "mean_ms": 711.129,
+      "p50_ms": 890.699,
+      "p95_ms": 923.747,
+      "max_ms": 926.194
+    },
+    "turn_end_to_end": {
+      "n": 5,
+      "mean_ms": 1343.001,
+      "p50_ms": 1451.116,
+      "p95_ms": 1592.009,
+      "max_ms": 1617.438
+    }
+  },
+  "cost": {
+    "lines": {
+      "tts_per_1k_chars": {
+        "usage": 681,
+        "price_inr": 2.0,
+        "cost_inr": 1.362
+      },
+      "stt_per_minute": {
+        "usage": 0.12464791666666668,
+        "price_inr": 0.49,
+        "cost_inr": 0.0611
+      },
+      "llm_per_1k_input_tokens": {
+        "usage": 4487,
+        "price_inr": 0.01,
+        "cost_inr": 0.0449
+      },
+      "llm_per_1k_output_tokens": {
+        "usage": 314,
+        "price_inr": 0.025,
+        "cost_inr": 0.0079
+      }
+    },
+    "total_inr": 1.4758,
+    "complete": true
+  },
+  "values": {
+    "tokens_nlu_sarvam": {
+      "in": 4487,
+      "out": 314
+    },
+    "calls": 1,
+    "outcomes": [
+      "order_placed"
+    ],
+    "turns": 5,
+    "stt_word_error_rate_mean": 0.266,
+    "stt_low_confidence_turns": 0,
+    "e2e_meets_target": {
+      "p50<1500": true,
+      "p95<2500": true
+    },
+    "voice_and_llm_cost_per_call_inr": 1.476
+  },
+  "notes": [
+    "Round trip: retailer audio is Sarvam TTS (clean); real 8 kHz shop audio will be harder.",
+    "End-to-end = STT + understanding/engine + TTS of the first sentence (sentences are synthesized in parallel; the rest finish while the first plays). 8 kHz telephony audio."
+  ]
+}

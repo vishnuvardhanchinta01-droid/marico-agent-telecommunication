@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Marico GT Telecalling Agent · Solution</title>
+<link rel="stylesheet" href="slides.css">
+<style>.kpis .card{padding:7pt 11pt}.kpis .kpi b{font-size:19pt}.kpis .kpi span{font-size:9.5pt}</style></head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">AI-Powered GT Telecalling Agent · Solution</div>
+  <h1>An AI sales rep that calls GT retailers in their language and books only stock-checked, confirmed orders</h1>
+  <p class="lead">Working prototype: it plans who to call, recommends from each outlet's own history, takes the order by voice, checks distributor stock, reads it back and writes a structured order only after an explicit "yes".</p>
+  <div class="grid2" style="grid-template-columns: 1.25fr 1fr; flex:1">
+    <div class="card tint">
+      <h3>Design principle: code decides, the language model understands and speaks</h3>
+      <ul>
+        <li><b>Deterministic code</b> decides who to call, what and how much to suggest, stock, price, cross-sell, escalation and when an order is committed.</li>
+        <li><b>The LLM</b> only turns each utterance into a fixed schema (intent, product, pack, quantity, unit, language). Replies are templates with facts filled by code.</li>
+        <li>So the model <b>cannot</b> invent a price, oversell stock, negotiate a discount or place an unconfirmed order, and every decision is explainable.</li>
+      </ul>
+      <h3 style="margin-top:10pt">One call, end to end</h3>
+      <ul>
+        <li>Greets by name, confirms the right person, states it is an automated assistant.</li>
+        <li>Suggests 3–4 due SKUs with quantities sized to the typical order and capped by stock.</li>
+        <li>Understands "pandara", "10 box", "pichhli baar jaisa", a change of mind at read-back, a switch from Hindi to English.</li>
+        <li>One cross-sell at most; complaints, discount demands and requests for a human are escalated with a ticket.</li>
+      </ul>
+    </div>
+    <div class="grid2 kpis" style="align-content:start; gap:9pt">
+      <div class="card kpi"><b>23/23</b><span>scripted scenarios pass (19 from the workbook + 4)</span></div>
+      <div class="card kpi"><b>6/6</b><span>surprise scenarios in the brief</span></div>
+      <div class="card kpi"><b>0</b><span>orders over stock, at a wrong price, or without confirmation</span></div>
+      <div class="card kpi"><b>10</b><span>languages, each in its own script, with voice</span></div>
+      <div class="card kpi"><b>1.45–1.68 s</b><span>reply time per turn, p50 (Tamil to Hindi)</span></div>
+      <div class="card kpi"><b>₹1.47</b><span>voice + AI cost per call (Hindi)</span></div>
+      <div class="card kpi"><b>9/9</b><span>Hindi voice calls with the correct outcome</span></div>
+      <div class="card kpi"><b>210</b><span>automated tests pass</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Marico AI Sales Transformation · candidate submission</span><span>1 / 5</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Solution architecture</div>
+  <h1>Plan before the call, a deterministic engine during it</h1>
+  <p class="lead">The LLM sits at two narrow points (understanding, and optional phrasing). Everything that touches money or stock is code.</p>
+  <div class="lane" style="margin-bottom:16pt">
+    <span class="tag">Before the call · batch, no LLM · 1.7 ms for 100 retailers</span>
+    <div class="flow">
+      <div class="box"><b>Data</b>Retailers, SKUs, purchase history, distributor stock, preferences</div><div class="arrow">→</div>
+      <div class="box"><b>Validate</b>Join retailer → distributor; data-quality report; stale stock flagged</div><div class="arrow">→</div>
+      <div class="box"><b>Plan</b>Exclude do-not-call and out-of-window; rank by due value × segment</div><div class="arrow">→</div>
+      <div class="box"><b>Allocate</b>Split scarce stock across the call list by priority</div><div class="arrow">→</div>
+      <div class="box"><b>Pre-call brief</b>Top 3–4 due SKUs, qty + reason, cross-sell pick. The only data the LLM sees</div>
+    </div>
+  </div>
+  <div class="lane" style="margin-bottom:14pt">
+    <span class="tag">During the call · every turn</span>
+    <div class="flow">
+      <div class="box llm"><b>Speech-to-text</b>Sarvam saaras:v4, own script per language, number normaliser</div><div class="arrow">→</div>
+      <div class="box llm"><b>Understanding</b>Sarvam-105B → fixed schema; keyword guard + checks drop anything not actually said</div><div class="arrow">→</div>
+      <div class="box" style="flex:1.6"><b>Deterministic engine</b>State machine (identity → order → cross-sell → read-back → commit) · SKU resolver · units · stock cap + alternatives · outlier check · price · cross-sell gate · escalation</div><div class="arrow">→</div>
+      <div class="box"><b>Reply</b>Templates in 10 languages; brands, numbers, prices filled by code</div><div class="arrow">→</div>
+      <div class="box llm"><b>Text-to-speech</b>Sarvam bulbul:v4, 8 kHz, sentence streaming</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card warm"><h3>Order record</h3><p>JSON after read-back + explicit yes on an unchanged cart, with an idempotency key. Same-call cancel or change marks it cancelled or superseded and returns stock.</p></div>
+    <div class="card warm"><h3>Call records</h3><p>Every call logs plan reason, offers, signals and outcome, plus callback, complaint, escalation ticket, do-not-call or market-insight record.</p></div>
+    <div class="card warm"><h3>Metrics</h3><p>Latency per stage and cost per call recorded on every run; one command re-runs the full evaluation offline.</p></div>
+  </div>
+  <div class="foot"><span>Blue = AI services (swappable behind interfaces) · Green = deterministic code · Orange = outputs</span><span>2 / 5</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Technology stack</div>
+  <h1>Indian-language speech and AI, plain Python for the business</h1>
+  <p class="lead">Chosen by measurement: an LLM bake-off on the scenarios, latency and cost logged on every run. No heavy frameworks, so each part can be swapped.</p>
+  <table>
+    <tr><th style="width:17%">Layer</th><th style="width:25%">Choice</th><th>Why</th><th style="width:22%">Measured</th></tr>
+    <tr><td><b>Speech-to-text</b></td><td>Sarvam saaras:v4 (REST)</td><td>Built for Indian languages and Hindi-English code-mixing; product keyterms boost brand names</td><td>Word error 0.10 (Hindi) · 390 ms p50</td></tr>
+    <tr><td><b>Language model</b></td><td>Sarvam-105B</td><td>Won a bake-off against a Groq-hosted open model on our 23 scenarios; Indian languages native</td><td>22/23 live · 437 ms p50 · ₹0.04/call</td></tr>
+    <tr><td><b>Text-to-speech</b></td><td>Sarvam bulbul:v4, 8 kHz</td><td>11 Indian languages; phone-quality audio; first sentence plays while the rest is synthesised</td><td>First audio 860 ms p50</td></tr>
+    <tr><td><b>Conversation logic</b></td><td>Python state machine</td><td>Deterministic, testable and auditable; the LLM cannot skip read-back or confirmation</td><td>Engine &lt; 1 ms per turn</td></tr>
+    <tr><td><b>Recommendation</b></td><td>Days-of-cover ranking, basket capped at typical order value</td><td>Transparent heuristic with a reason per line; weights become learnable from call logs</td><td>Basket 0.65× typical (naive sum 2.5×)</td></tr>
+    <tr><td><b>Languages</b></td><td>Template file per language + script detection</td><td>Adding a language = translations + codes + tests, no engine change</td><td>10 languages; Assamese answered in Hindi</td></tr>
+    <tr><td><b>Data &amp; orders</b></td><td>pandas + openpyxl loader; JSON order book; YAML config</td><td>Workbook today, DMS adapter tomorrow; thresholds and caps live in config</td><td>Idempotent: 511 duplicates blocked</td></tr>
+    <tr><td><b>Interface &amp; tests</b></td><td>Python HTTP server + one HTML page; pytest; eval runner</td><td>Live transcript, cart, stock checks and order JSON; offline mode needs no API</td><td>210 tests · 23/23 · 0 violations</td></tr>
+  </table>
+  <div class="foot"><span>Costs from vendor list prices; ₹1.47 per Hindi voice call, ~94% of it text-to-speech</span><span>3 / 5</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Key integrations</div>
+  <h1>Built to plug into Marico's distributor and sales systems</h1>
+  <p class="lead">The prototype runs on the supplied workbook; each data touchpoint is an adapter with the same contract the production systems would use.</p>
+  <div class="grid2" style="grid-template-columns: 1.35fr 1fr; flex:1">
+    <table>
+      <tr><th style="width:24%">Integration</th><th>Prototype</th><th>Production</th></tr>
+      <tr><td><b>Distributor stock</b></td><td>Inventory sheet → stock ledger with soft reservation and atomic commit; stale stock flagged provisional</td><td>DMS adapters, near-real-time sync; shared store (e.g. Redis) for reservations</td></tr>
+      <tr><td><b>Order management</b></td><td>Order JSON with idempotency key, written once on confirmation</td><td>Order event on a queue → distributor DMS; SMS/WhatsApp copy to retailer</td></tr>
+      <tr><td><b>Retailer master &amp; history</b></td><td>Workbook loader with validation report</td><td>Nightly feed from SFA / RETINA; call outcomes fed back</td></tr>
+      <tr><td><b>Speech &amp; AI</b></td><td>Sarvam STT, LLM, TTS behind interfaces; LLM outage → rule-based understanding</td><td>Streaming APIs, contracted capacity, second provider for fallback</td></tr>
+      <tr><td><b>Telephony</b></td><td>Browser mic or terminal (brief: simulated calls only)</td><td>SIP trunk / CPaaS, declared A2P series, voice-activity barge-in</td></tr>
+      <tr><td><b>Escalation &amp; CRM</b></td><td>Ticket record: reason + last 6 turns; callback and complaint tasks</td><td>Push to CRM / sales-rep queue with SLA</td></tr>
+      <tr><td><b>Compliance</b></td><td>Do-not-call and calling window enforced in planning; synthetic IDs</td><td>Platform-level opt-out, consent-gated cross-sell, DPDP data handling</td></tr>
+    </table>
+    <div style="display:flex; flex-direction:column; gap:8pt">
+      <div class="small"><b>Order record sent to the distributor</b> (from a real prototype run)</div>
+<pre>{
+  "order_id": "ORD-DEMO002",
+  "retailer_id": "R003",
+  "distributor_id": "D001",
+  "language": "Hindi",
+  "lines": [{
+    "sku": "P001",
+    "product": "Parachute Coconut Oil 500 ml",
+    "quantity": 24, "unit": "piece",
+    "unit_price_inr": 176.0,
+    "line_value_inr": 4224.0 }],
+  "order_value_inr": 4224.0,
+  "confirmation_status": "confirmed",
+  "stock_freshness": "fresh",
+  "idempotency_key": "9c1e…"
+}</pre>
+      <div class="card tint"><h3>Only after</h3><p>stock check at the retailer's own distributor → read-back of every line and total → explicit "yes" → cart unchanged since read-back.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Pricing uses the distributor billing price only; MRP is reference</span><span>4 / 5</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Business logic, guardrails and proof</div>
+  <h1>Every decision is a rule you can read, and the rules were tested</h1>
+  <div class="grid3" style="margin-top:8pt">
+    <div class="card"><h3>When to call · what · how much</h3><ul>
+      <li>Skip do-not-call, out-of-window and cool-off retailers; rank by due value × segment.</li>
+      <li>Top 3–4 SKUs by days of cover, stopping near the typical order value.</li>
+      <li>Qty = one cycle minus estimated stock left, ≤1.2× last order, ≤ allocated stock.</li></ul></div>
+    <div class="card"><h3>When to cross-sell · escalate</h3><ul>
+      <li>One offer, after the main order, never to a busy or annoyed retailer; a "no" ends it.</li>
+      <li>Replenishment, cross-category or pack trade-up, in-stock only.</li>
+      <li>Escalate on: human request, complaint, discount demand, two failed clarifications, unclear audio.</li></ul></div>
+    <div class="card"><h3>Guardrails</h3><ul>
+      <li>Hard stock cap with alternative; billing price only; no discounts.</li>
+      <li>"10 boxes" → asks pieces; 3× usual qty → item-level confirm.</li>
+      <li>Any change → fresh read-back; commit needs yes + same cart; idempotent.</li></ul></div>
+  </div>
+  <table style="margin-top:14pt">
+    <tr><th>Evaluation (pass/fail decided by code, never by an LLM judge)</th><th class="num">Result</th></tr>
+    <tr><td>Workbook's 19 call scenarios + 4 extra (repeat order, callback, accept suggestion, litres)</td><td class="num"><b>23/23</b> offline · 22/23 live LLM</td></tr>
+    <tr><td>Brief's surprise scenarios: Hindi→English, out of stock, complaint, qty change, 10 boxes, refuse + callback</td><td class="num"><b>6/6</b></td></tr>
+    <tr><td>3,000-cart stress test and all runs: orders over stock / wrong price / unconfirmed</td><td class="num"><b>0 / 0 / 0</b></td></tr>
+    <tr><td>20 calls against LLM-played retailers with adversarial personas</td><td class="num">17/20 checks · 60% conversion · AOV ₹3,486</td></tr>
+    <tr><td>Voice round trips: Hindi (9 calls), Tamil, Telugu</td><td class="num">all outcomes correct · word error 0.10</td></tr>
+    <tr><td>Live order + change at read-back in Tamil, Telugu, Gujarati</td><td class="num">3/3</td></tr>
+  </table>
+  <p class="legend">Limits: no live phone line (simulated, as the brief requires) · Hindi 1.68 s p50 vs 1.5 s target · regional wording needs native review · recommendation weights hand-set on synthetic data.</p>
+  <div class="foot"><span>Run it: <code>python scripts/demo.py</code> (offline mode needs no API key) · <code>python scripts/run_all_evals.py</code> · Test harness UI at /harness: 23 scenarios, add-your-own scenario, per-check pass/fail</span><span>5 / 5</span></div>
+</section>
+</body></html>

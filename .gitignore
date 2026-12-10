@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+outputs/orders/
+outputs/calls/
+.venv/
+.DS_Store
+.pytest_cache/
+backup_pre_p4fix/
+reports/_pre_sarvam_fix_*/
+*.env

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marico GT Telecalling Agent · Test harness</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e5e7eb;
+          --brand:#0b6e4f; --brand2:#e8f4ef; --warn:#b45309; --warnbg:#fef3c7; --bad:#b91c1c; --badbg:#fee2e2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:16px; padding:10px 18px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; } header .sub { color:var(--muted); font-size:12px; }
+  nav a { color:var(--muted); text-decoration:none; padding:6px 10px; border-radius:7px; }
+  nav a.on { background:var(--brand2); color:var(--brand); font-weight:600; }
+  main { display:grid; grid-template-columns: 1fr 360px; gap:12px; padding:12px; max-width:1500px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; }
+  .col { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  button, select, input, textarea { font:inherit; }
+  select, input[type=text], input[type=number], textarea { padding:6px 8px; border:1px solid var(--line); border-radius:7px; background:#fff; }
+  textarea { width:100%; min-height:110px; resize:vertical; }
+  button { padding:6px 12px; border-radius:7px; border:1px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--brand); } button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, tr:focus-visible { outline:2px solid var(--brand); outline-offset:1px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .grow { flex:1; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .kpi { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .kpi b { display:block; font-size:20px; font-variant-numeric:tabular-nums; } .kpi span { color:var(--muted); font-size:12px; }
+  .bar { height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-top:8px; }
+  .bar i { display:block; height:100%; width:0; background:var(--brand); transition:width .2s; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; position:sticky; top:0; background:#fff; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); }
+  tr.sel { background:#f0faf5; }
+  .chip { display:inline-block; font-size:11px; padding:1px 8px; border-radius:99px; background:var(--line); white-space:nowrap; }
+  .chip.ok { background:var(--brand2); color:var(--brand); } .chip.bad { background:var(--badbg); color:var(--bad); }
+  .chip.cat { background:#eef2ff; color:#3730a3; } .chip.custom { background:var(--warnbg); color:var(--warn); }
+  .muted { color:var(--muted); font-size:12px; }
+  .drawer { position:fixed; top:0; right:0; width:min(760px,100vw); height:100vh; background:#fff; border-left:1px solid var(--line);
+            box-shadow:-8px 0 24px rgba(0,0,0,.08); transform:translateX(100%); transition:transform .18s; display:flex; flex-direction:column; z-index:5; }
+  .drawer.open { transform:none; }
+  .drawer header { position:sticky; top:0; } .drawer .body { overflow:auto; padding:14px 18px; display:flex; flex-direction:column; gap:14px; }
+  .turn { display:grid; grid-template-columns: 1fr 1fr; gap:8px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .bubble { padding:7px 10px; border-radius:10px; white-space:pre-wrap; }
+  .r { background:#eef2ff; } .a { background:var(--brand2); }
+  .meta { grid-column:1 / -1; font-size:12px; color:var(--muted); }
+  pre { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:8px; font-size:12px; overflow:auto; max-height:260px; margin:0; }
+  label.f { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); }
+  .err { color:var(--bad); font-size:12px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+<header>
+  <h1>Marico GT Telecalling Agent</h1>
+  <nav><a href="/">Demo</a><a href="/harness" class="on">Test harness</a></nav>
+  <span class="sub">Offline: rule-based understanding, no API cost. Every check is decided from the call record.</span>
+</header>
+<main>
+  <div class="col">
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><b id="kPass">–</b><span>scenarios passing</span></div>
+        <div class="kpi"><b id="kViol">–</b><span>safety violations</span></div>
+        <div class="kpi"><b id="kTests">–</b><span>automated tests (last run)</span></div>
+        <div class="kpi"><b id="kTime">–</b><span>time for this run</span></div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <h2 class="grow" style="margin:0">Scenarios <span class="muted" id="count"></span></h2>
+        <select id="fCat" aria-label="Filter by category"><option value="">All categories</option></select>
+        <select id="fStat" aria-label="Filter by status"><option value="">Any status</option><option>pass</option><option>fail</option><option>not run</option></select>
+        <button id="runAll">Run all</button>
+      </div>
+      <div style="max-height:calc(100vh - 290px); overflow:auto">
+        <table><thead><tr><th>ID</th><th>Scenario</th><th>Category</th><th>Retailer</th><th>Status</th><th class="n">ms</th><th></th></tr></thead>
+        <tbody id="rows"></tbody></table>
+      </div>
+      <div class="muted" style="margin-top:6px">Keys: ↑/↓ move, Enter view, R run selected, A run all, N new scenario, Esc close.</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card" id="addCard">
+      <h2>Add a scenario (surprise case)</h2>
+      <div class="row"><label class="f grow">Retailer<select id="nRet"></select></label></div>
+      <label class="f" style="margin-top:6px">Name<input type="text" id="nName" placeholder="e.g. Asks for 2 boxes, then cancels"></label>
+      <label class="f" style="margin-top:6px">What the retailer says, one line per turn
+        <textarea id="nLines" placeholder="haan&#10;parachute 500 ml 10 bhej do&#10;bas&#10;nahi&#10;haan"></textarea></label>
+      <div class="muted" style="margin:6px 0 2px">Expected (optional)</div>
+      <div class="row">
+        <label class="f">Order placed<select id="eOrder"><option value="">any</option><option value="1">yes</option><option value="0">no</option></select></label>
+        <label class="f">Escalation<select id="eEsc"><option value="">any</option><option value="1">yes</option><option value="0">no</option></select></label>
+        <label class="f">Max qty per line<input type="number" id="eMax" min="1" style="width:90px"></label>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label class="f grow">Must not be ordered (comma separated)<input type="text" id="eForb" placeholder="Nihar, Livon"></label>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label class="f grow">Agent must say (comma separated)<input type="text" id="eSay" placeholder="read back, Total"></label>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="nRun">Run</button><button id="nSave" class="ghost">Run and save</button><span id="nErr" class="err"></span></div>
+    </div>
+    <div class="card">
+      <h2>Live and voice metrics (latest report)</h2>
+      <table id="metrics"></table>
+    </div>
+    <div class="card">
+      <h2>Failure modes</h2>
+      <table>
+        <tr><td>Model down / bad JSON</td><td>rules take over for the turn</td></tr>
+        <tr><td>Model invents a product</td><td>only products named in the words are kept</td></tr>
+        <tr><td>Mishearing ("bas" → "Be as")</td><td>normalised before understanding</td></tr>
+        <tr><td>Line drops</td><td>nothing placed; cart offered on next call</td></tr>
+        <tr><td>Reply claims what isn't true</td><td>false-claim guard blocks it</td></tr>
+      </table>
+      <div class="muted" style="margin-top:6px">Full table with the test for each row: docs/design_and_operations.md</div>
+    </div>
+  </div>
+</main>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Scenario detail">
+  <header><h1 id="dTitle" class="grow">Scenario</h1><span id="dChip"></span><button class="ghost" id="dRerun">Run again</button><button class="ghost" id="dClose" aria-label="Close">✕</button></header>
+  <div class="body">
+    <div><h2 class="muted" style="margin:0 0 6px">Checks</h2><table id="dChecks"></table></div>
+    <div><h2 class="muted" style="margin:0 0 6px">Transcript (what was understood, cart after each turn)</h2><div id="dTurns"></div></div>
+    <div class="row" style="align-items:flex-start">
+      <div class="grow"><h2 class="muted" style="margin:0 0 6px">Order JSON</h2><pre id="dOrder"></pre></div>
+      <div class="grow"><h2 class="muted" style="margin:0 0 6px">Call records</h2><pre id="dRec"></pre></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let list = [], res = {}, sel = 0, shown = null;
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
+}
+const status = sid => res[sid] ? (res[sid].pass ? "pass" : "fail") : "not run";
+function visible() {
+  const c = $("fCat").value, st = $("fStat").value;
+  return list.filter(s => (!c || s.category === c) && (!st || status(s.sid) === st));
+}
+function draw() {
+  const v = visible(); sel = Math.min(sel, Math.max(0, v.length - 1));
+  $("rows").innerHTML = v.map((s, i) => {
+    const r = res[s.sid], st = status(s.sid);
+    return `<tr tabindex="0" data-i="${i}" class="${i === sel ? "sel" : ""}">
+      <td><b>${esc(s.sid)}</b></td><td>${esc(s.name)}</td>
+      <td><span class="chip ${s.custom ? "custom" : "cat"}">${esc(s.category)}</span></td>
+      <td class="muted">${esc(s.retailer)} · ${esc(s.retailer_name)}</td>
+      <td><span class="chip ${st === "pass" ? "ok" : st === "fail" ? "bad" : ""}">${st}</span></td>
+      <td class="n">${r ? r.ms : ""}</td>
+      <td style="white-space:nowrap"><button class="ghost" data-run="${esc(s.sid)}">Run</button> <button class="ghost" data-view="${esc(s.sid)}" ${r ? "" : "disabled"}>View</button></td></tr>`;
+  }).join("");
+  const done = list.filter(s => res[s.sid]), pass = done.filter(s => res[s.sid].pass).length;
+  $("kPass").textContent = done.length ? `${pass}/${done.length}` : "–";
+  $("kViol").textContent = done.length ? done.reduce((n, s) => n + res[s.sid].violations.length, 0) : "–";
+  $("count").textContent = `(${v.length} of ${list.length})`;
+}
+async function runOne(sid) {
+  const r = await api("/api/h/run", {sid}); res[sid] = r; draw(); return r;
+}
+async function runAll() {
+  $("runAll").disabled = true; const t0 = performance.now(); const v = visible();
+  for (let i = 0; i < v.length; i++) { await runOne(v[i].sid); $("bar").style.width = `${(i + 1) / v.length * 100}%`; }
+  $("kTime").textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"; $("runAll").disabled = false;
+}
+function view(r) {
+  shown = r;
+  $("dTitle").textContent = `${r.sid} · ${r.name}`;
+  $("dChip").innerHTML = `<span class="chip ${r.pass ? "ok" : "bad"}">${r.pass ? "PASS" : "FAIL"}</span> <span class="muted">${esc(r.retailer)} · ${esc(r.retailer_name)} · outcome ${esc(r.outcome)}</span>`;
+  $("dChecks").innerHTML = r.checks.map(c => `<tr><td style="width:24px">${c.ok ? "✓" : "✗"}</td><td>${esc(c.check)}</td><td class="muted">${esc(c.actual)}</td></tr>`).join("");
+  $("dTurns").innerHTML = r.turns.map(t => `<div class="turn">
+      <div class="bubble r">${t.retailer ? esc(t.retailer) : '<span class="muted">(call starts)</span>'}</div>
+      <div class="bubble a">${esc(t.agent)}</div>
+      <div class="meta">${t.intent ? `understood: <b>${esc(t.intent)}</b>${t.products && t.products.length ? " · " + esc(t.products.join(", ")) : ""} · ` : ""}reply: ${esc(t.action)}
+      ${t.cart && Object.keys(t.cart).length ? " · cart: " + esc(Object.entries(t.cart).map(([k, q]) => `${k} × ${q}`).join(", ")) : ""}</div></div>`).join("");
+  $("dOrder").textContent = r.order ? JSON.stringify(r.order, null, 2) : "No order placed";
+  $("dRec").textContent = r.records.length ? JSON.stringify(r.records, null, 2) : "None";
+  $("drawer").classList.add("open"); $("dClose").focus();
+}
+function closeDrawer() { $("drawer").classList.remove("open"); }
+function expect() {
+  const b = v => v === "" ? undefined : v === "1";
+  return {order_placed: b($("eOrder").value), escalation: b($("eEsc").value),
+          max_qty: $("eMax").value ? +$("eMax").value : undefined, forbidden: $("eForb").value, must_say: $("eSay").value};
+}
+async function custom(save) {
+  $("nErr").textContent = "";
+  try {
+    const r = await api("/api/h/custom", {retailer: $("nRet").value, name: $("nName").value || "Custom scenario",
+                                          lines: $("nLines").value, expect: expect(), save});
+    if (save) { list = await api("/api/h/scenarios"); res[r.sid] = r; draw(); }
+    view(r);
+  } catch (e) { $("nErr").textContent = e.message; }
+}
+
+$("rows").onclick = async e => {
+  const run = e.target.dataset.run, vw = e.target.dataset.view, tr = e.target.closest("tr");
+  if (tr) { sel = +tr.dataset.i; }
+  if (run) view(await runOne(run)); else if (vw) view(res[vw]); else draw();
+};
+$("runAll").onclick = runAll;
+$("fCat").onchange = $("fStat").onchange = draw;
+$("dClose").onclick = closeDrawer;
+$("dRerun").onclick = async () => shown && view(shown.sid.startsWith("NEW") ? shown : await runOne(shown.sid));
+$("nRun").onclick = () => custom(false);
+$("nSave").onclick = () => custom(true);
+document.addEventListener("keydown", async e => {
+  if (e.key === "Escape") return closeDrawer();
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  const v = visible();
+  if (e.key === "ArrowDown") { sel = Math.min(sel + 1, v.length - 1); draw(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
+  else if (e.key === "Enter" && v[sel]) view(res[v[sel].sid] || await runOne(v[sel].sid));
+  else if (e.key.toLowerCase() === "r" && v[sel]) await runOne(v[sel].sid);
+  else if (e.key.toLowerCase() === "a") runAll();
+  else if (e.key.toLowerCase() === "n") { $("nLines").focus(); e.preventDefault(); }
+});
+
+(async () => {
+  list = await api("/api/h/scenarios");
+  [...new Set(list.map(s => s.category))].sort().forEach(c => $("fCat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+  const rets = await api("/api/retailers");
+  $("nRet").innerHTML = rets.map(r => `<option value="${esc(r.rid || r.id)}" ${(r.rid || r.id) === "R003" ? "selected" : ""}>${esc(r.rid || r.id)} · ${esc(r.name)} · ${esc(r.language)}</option>`).join("");
+  draw();
+  const m = await api("/api/h/metrics");
+  if (m.tests) $("kTests").textContent = m.tests.passed ?? "–";
+  const L = m.live || {}, rows = [];
+  if (L.llm_scenarios) rows.push(["Scenarios with the live model", L.llm_scenarios]);
+  if (L.voice_hindi) rows.push(["Hindi voice, end to end p50 / p95", `${(L.voice_hindi.e2e_p50_ms / 1000).toFixed(2)} s / ${(L.voice_hindi.e2e_p95_ms / 1000).toFixed(2)} s`]);
+  if (L.voice_tamil) rows.push(["Tamil voice p50 / p95", `${(L.voice_tamil.e2e_p50_ms / 1000).toFixed(2)} s / ${(L.voice_tamil.e2e_p95_ms / 1000).toFixed(2)} s`]);
+  if (L.voice_telugu) rows.push(["Telugu voice p50 / p95", `${(L.voice_telugu.e2e_p50_ms / 1000).toFixed(2)} s / ${(L.voice_telugu.e2e_p95_ms / 1000).toFixed(2)} s`]);
+  if (L.voice_hindi && L.voice_hindi.wer != null) rows.push(["Speech-to-text word error (Hindi)", (L.voice_hindi.wer * 100).toFixed(1) + "%"]);
+  if (L.sim_calls) rows.push(["Model cost per order", "₹" + L.sim_calls.llm_cost_per_order_inr]);
+  $("metrics").innerHTML = rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td style="text-align:right"><b>${esc(v)}</b></td></tr>`).join("") || "<tr><td class='muted'>Run scripts/run_all_evals.py to fill this.</td></tr>";
+})();
+</script>
+</body></html>

@@ -1,0 +1,62 @@
+[
+  {
+    "call": "VOICE_TAMIL",
+    "heard": "ஆமாம், சொல்லுங்க.",
+    "conf": 0.9,
+    "reply": "நன்றி. இந்த முறைக்கான என் பரிந்துரை: Saffola Gold 5 litre-இன் 2 (கடந்த முறை 2). இவற்றை அனுப்பட்டுமா, அல்லது உங்களுக்கு என்ன வேண்டும் என்று சொல்லுங்கள்?",
+    "stt_ms": 296,
+    "nlu_engine_ms": 368,
+    "tts_first_audio_ms": 265,
+    "e2e_ms": 932,
+    "said": "ஆமாம், சொல்லுங்க",
+    "wer": 0.0
+  },
+  {
+    "call": "VOICE_TAMIL",
+    "heard": "Parachute 500 ml, 4 அனுப்புங்க.",
+    "conf": 0.9,
+    "reply": "Parachute Coconut Oil 500 ml-இன் 4 குறித்து குறிக்கப்பட்டுவிட்டது. வேறு ஏதாவது வேண்டுமா?",
+    "stt_ms": 344,
+    "nlu_engine_ms": 359,
+    "tts_first_audio_ms": 914,
+    "e2e_ms": 1617,
+    "said": "பாராசூட் 500 ml 4 அனுப்புங்க",
+    "wer": 0.33
+  },
+  {
+    "call": "VOICE_TAMIL",
+    "heard": "போதும்.",
+    "conf": 0.9,
+    "reply": "ஒரு சிறிய பரிந்துரை: Saffola உங்கள் வாடிக்கையாளர்களுக்கும் நன்றாகப் போகும்.. Saffola Masala Oats 40 g-இல் 3 சேர்த்து அனுப்பட்டுமா?",
+    "stt_ms": 230,
+    "nlu_engine_ms": 333,
+    "tts_first_audio_ms": 926,
+    "e2e_ms": 1490,
+    "said": "போதும்",
+    "wer": 0.0
+  },
+  {
+    "call": "VOICE_TAMIL",
+    "heard": "வேண்டாம்.",
+    "conf": 0.9,
+    "reply": "நான் உறுதிப்படுத்துகிறேன்: Parachute Coconut Oil 500 ml-இன் 4. மொத்தம் 704 ரூபாய். ஆர்டரை வைக்கலாமா?",
+    "stt_ms": 242,
+    "nlu_engine_ms": 318,
+    "tts_first_audio_ms": 891,
+    "e2e_ms": 1451,
+    "said": "வேண்டாம்",
+    "wer": 0.0
+  },
+  {
+    "call": "VOICE_TAMIL",
+    "heard": "சரி, order பண்ணுங்க.",
+    "conf": 0.9,
+    "reply": "நன்றி, உங்கள் ஆர்டர் பதிவு செய்யப்பட்டுவிட்டது. அடுத்த டிஸ்ட்ரிபியூட்டர் பீட்டில் டெலிவரி வந்துவிடும். வணக்கம்!",
+    "stt_ms": 284,
+    "nlu_engine_ms": 379,
+    "tts_first_audio_ms": 560,
+    "e2e_ms": 1224,
+    "said": "சரி, ஆர்டர் பண்ணுங்க",
+    "wer": 1.0
+  }
+]

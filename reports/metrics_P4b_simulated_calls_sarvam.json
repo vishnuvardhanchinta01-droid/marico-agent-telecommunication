@@ -1,0 +1,102 @@
+{
+  "phase": "P4b_simulated_calls_sarvam",
+  "generated_at": "2026-12-08T09:54:21+00:00",
+  "latency": {
+    "reply_wording": {
+      "n": 119,
+      "mean_ms": 0.021,
+      "p50_ms": 0.017,
+      "p95_ms": 0.057,
+      "max_ms": 0.116
+    },
+    "nlu_sarvam": {
+      "n": 89,
+      "mean_ms": 497.547,
+      "p50_ms": 463.942,
+      "p95_ms": 664.775,
+      "max_ms": 1878.767
+    },
+    "turn_understanding": {
+      "n": 89,
+      "mean_ms": 499.39,
+      "p50_ms": 466.364,
+      "p95_ms": 666.373,
+      "max_ms": 1880.184
+    },
+    "engine_and_dialogue": {
+      "n": 89,
+      "mean_ms": 0.723,
+      "p50_ms": 0.332,
+      "p95_ms": 2.824,
+      "max_ms": 3.477
+    },
+    "turn_total_text_mode": {
+      "n": 89,
+      "mean_ms": 500.175,
+      "p50_ms": 466.492,
+      "p95_ms": 666.806,
+      "max_ms": 1880.298
+    }
+  },
+  "cost": {
+    "lines": {
+      "llm_per_1k_input_tokens": {
+        "usage": 71987,
+        "price_inr": 0.01,
+        "cost_inr": 0.7199
+      },
+      "llm_per_1k_output_tokens": {
+        "usage": 5533,
+        "price_inr": 0.025,
+        "cost_inr": 0.1383
+      }
+    },
+    "total_inr": 0.8582,
+    "complete": true
+  },
+  "values": {
+    "tokens_nlu_sarvam": {
+      "in": 71987,
+      "out": 5533
+    },
+    "guard_overrides": 7,
+    "calls": 20,
+    "calls_excluded_simulator_blank": 0,
+    "rule_check_pass": "17/20",
+    "rule_check_failures": {
+      "SIM008": [
+        "complaint not recorded"
+      ],
+      "SIM013": [
+        "order created against retailer's wish"
+      ],
+      "SIM019": [
+        "order created against retailer's wish",
+        "insight not recorded"
+      ]
+    },
+    "conversion_all_calls": 0.6,
+    "conversion_willing_personas": 0.714,
+    "avg_order_value_inr": 3486,
+    "order_value_vs_typical_median": 0.38,
+    "lines_per_order": 3.5,
+    "cross_sell_offered": 7,
+    "cross_sell_accepted": 2,
+    "escalation_rate": 0.3,
+    "outcomes": {
+      "escalated": 2,
+      "order_placed": 12,
+      "callback": 4,
+      "no_order": 1,
+      "insight": 1
+    },
+    "turns_per_call_mean": 4.45,
+    "wall_sec_per_call_median": 3.3,
+    "llm_cost_per_call_inr": 0.043,
+    "llm_cost_per_order_inr": 0.072
+  },
+  "notes": [
+    "Simulated retailers (LLM-played, Hindi) \u2014 directional, not proof of impact.",
+    "Per-turn agent latency = nlu + nlg LLM calls + engine; voice adds STT/TTS in P5."
+  ]
+}

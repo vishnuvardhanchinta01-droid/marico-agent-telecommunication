@@ -1,0 +1,60 @@
+# Business rules live here, not in prompts (BR-08, NFR-22).
+data:
+  workbook: data/Marico_Synthetic_Data.xlsx
+  stock_max_age_days: 7          # FR-03: older stock is "provisional"
+  as_of_date: "2026-12-08"       # simulated "today" for freshness checks
+
+planning:
+  cool_off_days: 3               # FR-04 (no call history in data; kept for production)
+  segment_weight:                # FR-06
+    High: 1.2
+    Medium: 1.0
+    Low: 0.9
+    "Rural / Semi-urban": 0.9
+  unanswered_call_penalty: 0.15  # per recent unanswered call (no data yet)
+
+brief:
+  max_skus: 4                    # FR-08
+  basket_target_ratio: 1.0       # FR-09: stop near Typical_Order_Value
+  basket_overshoot_tolerance: 1.3  # no line may push the basket past 1.3x typical
+  qty_cap_vs_last_order: 1.2     # FR-10
+  min_suggested_units: 1
+
+policy:
+  outlier_qty_vs_avg_monthly: 3.0   # FR-24
+  outlier_total_vs_typical: 1.5     # FR-25
+  max_failed_clarifications: 2      # FR-30
+  max_cross_sell_per_call: 1        # FR-31
+
+units:                              # FR-19: only these convert; anything else -> clarify
+  piece: 1
+  pieces: 1
+  pc: 1
+  pcs: 1
+  unit: 1
+  units: 1
+  packet: 1
+  packets: 1
+  pack: 1
+  packs: 1
+  bottle: 1
+  bottles: 1
+  sachet: 1
+  sachets: 1
+  dozen: 12
+  # litre is handled per SKU (README: Saffola Gold 1L packs, 10 litres = 10 units)
+  # box / carton / case / peti have NO conversion in the data -> always clarify
+
+# Unit prices for cost tracking, INR excl. GST. Source: docs.sarvam.ai/api/pricing (fetched
+# Dec 2026; Sarvam 105B is introductory pricing). null = unknown -> cost shown as "unknown".
+costs_inr:
+  stt_per_minute: 0.49            # Sarvam speech to text (REST / streaming)
+  tts_per_1k_chars: 2.00          # Sarvam Bulbul v4 Flash
+  llm_per_1k_input_tokens: 0.010  # sarvam-105b: Rs 10 per 1M input tokens
+  llm_per_1k_output_tokens: 0.025 # sarvam-105b: Rs 25 per 1M output tokens
+  telephony_per_minute: null      # not needed for the browser prototype
+
+call:                          # call-length and silence rules (voice loop and demo)
+  silence_end_sec: 15          # no reply this long after a question -> polite close, nothing placed
+  wrap_up_sec: 360             # from 6 minutes: move to read-back
+  max_sec: 480                 # 8 minutes: stop; nothing unconfirmed is placed

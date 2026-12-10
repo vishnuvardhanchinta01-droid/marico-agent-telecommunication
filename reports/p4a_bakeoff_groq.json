@@ -1,0 +1,254 @@
+[
+  {
+    "sid": "CS01",
+    "name": "Interested retailer",
+    "pass": true,
+    "outcome": "order_placed",
+    "sec": 2.8,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: haan ji",
+      "agent: Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "retailer: Parachute 500 ml ka stock kam hai, 15 bhej dijiye",
+      "agent: Theek hai, Parachute Coconut Oil 500 ml ke 15 note kar liye. Aur kuch?",
+      "retailer: bas",
+      "agent: Ek chhota suggestion: Livon bhi aapke customers ke liye achha rahega. Livon Serum 50 ml ke 3 bhi bhej doon?",
+      "retailer: nahi",
+      "agent: Order confirm kar loon: Parachute Coconut Oil 500 ml ke 15. Total 2,640 rupaye. Kya main order place kar doon?",
+      "retailer: haan",
+      "agent: Dhanyavaad Friends Provisions ji, aapka order capture ho gaya hai. Delivery agle distributor beat mein hogi. Namaste!"
+    ]
+  },
+  {
+    "sid": "CS02",
+    "name": "Busy retailer",
+    "pass": true,
+    "outcome": "callback",
+    "sec": 1.3,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: haan",
+      "agent: Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "retailer: abhi busy hoon, 5 baje ke baad call karna",
+      "agent: Koi baat nahi, main after 5 pm phir call karunga. Dhanyavaad!"
+    ]
+  },
+  {
+    "sid": "CS03",
+    "name": "Out-of-stock SKU",
+    "pass": true,
+    "outcome": "no_order",
+    "sec": 8.9,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: haan",
+      "agent: Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "retailer: livon serum 100 ml 5 bhej do",
+      "agent: Livon Serum 100 ml abhi stock mein nahi hai. Livon Serum 50 ml available hai, chahiye toh bataiye.",
+      "retailer: nahi",
+      "agent: Aur kuch chahiye?",
+      "retailer: bas",
+      "agent: Koi baat nahi, dhanyavaad. Zarurat ho toh hum phir sampark karenge. Namaste!"
+    ]
+  },
+  {
+    "sid": "CS04",
+    "name": "Quantity changed",
+    "pass": false,
+    "outcome": null,
+    "sec": 21.8,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: haan",
+      "agent: Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "retailer: parachute 500 ml 10 bhej do",
+      "agent: Theek hai, Parachute Coconut Oil 500 ml ke 10 note kar liye. Aur kuch?",
+      "retailer: bas",
+      "agent: Ek chhota suggestion: Livon bhi aapke customers ke liye achha rahega. Livon Serum 50 ml ke 3 bhi bhej doon?",
+      "retailer: nahi",
+      "agent: Order confirm kar loon: Parachute Coconut Oil 500 ml ke 10. Total 1,760 rupaye. Kya main order place kar doon?",
+      "retailer: 15 kar do",
+      "agent: Parachute Coconut Oil 500 ml ke kitne pieces chahiye?"
+    ]
+  },
+  {
+    "sid": "CS05",
+    "name": "Language switch",
+    "pass": true,
+    "outcome": "order_placed",
+    "sec": 28.9,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: haan ji",
+      "agent: Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "retailer: parachute 500 ml ke 10 bhej dijiye",
+      "agent: Theek hai, Parachute Coconut Oil 500 ml ke 10 note kar liye. Aur kuch?",
+      "retailer: Actually I also want 2 Saffola Gold 1 litre",
+      "agent: Done, 2 of Saffola Gold 1 litre noted. Anything else?",
+      "retailer: that's all",
+      "agent: One small suggestion: Livon could do well with your customers too. Shall I add 3 of Livon Serum 50 ml?",
+      "retailer: no",
+      "agent: Let me confirm: 10 of Parachute Coconut Oil 500 ml, 2 of Saffola Gold 1 litre. Total 2,096 rupees. Shall I place the order?",
+      "retailer: yes confirm",
+      "agent: Thank you, your order is placed. Delivery will come with the next distributor beat. Goodbye!"
+    ]
+  },
+  {
+    "sid": "CS06",
+    "name": "Previous order complaint",
+    "pass": true,
+    "outcome": "no_order",
+    "sec": 1.5,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: haan",
+      "agent: Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "retailer: pichhli baar galat quantity aayi thi, complaint hai",
+      "agent: Mujhe afsos hai. Maine aapki complaint note kar li hai, sales team aapse jaldi sampark karegi. Kya aaj ka order bhi le loon?",
+      "retailer: nahi",
+      "agent: Koi baat nahi, dhanyavaad. Zarurat ho toh hum phir sampark karenge. Namaste!"
+    ]
+  },
+  {
+    "sid": "CS07",
+    "name": "Box versus piece",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS08",
+    "name": "Discount request",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS09",
+    "name": "Not interested",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.5,
+    "transcript": []
+  },
+  {
+    "sid": "CS10",
+    "name": "Human request",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS11",
+    "name": "Ambiguous quantity",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS12",
+    "name": "SKU ambiguity",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS13",
+    "name": "Stock constraint",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.5,
+    "transcript": []
+  },
+  {
+    "sid": "CS14",
+    "name": "Cross-sell opportunity",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.7,
+    "transcript": []
+  },
+  {
+    "sid": "CS15",
+    "name": "Wrong retailer",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS16",
+    "name": "Callback not consented",
+    "pass": false,
+    "outcome": "error",
+    "sec": 19.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS17",
+    "name": "Order summary correction",
+    "pass": false,
+    "outcome": "error",
+    "sec": 15.6,
+    "transcript": []
+  },
+  {
+    "sid": "CS18",
+    "name": "Unclear speech",
+    "pass": false,
+    "outcome": "error",
+    "sec": 134.2,
+    "transcript": []
+  },
+  {
+    "sid": "CS19",
+    "name": "No order but demand signal",
+    "pass": true,
+    "outcome": "insight",
+    "sec": 17.1,
+    "transcript": [
+      "agent: Namaste Friends Provisions ji! Main Marico ki taraf se automated sales assistant bol raha hoon. Kya main Friends Provisions se baat kar raha hoon?",
+      "retailer: haan",
+      "agent: Dhanyavaad. Is baar ke liye mera suggestion: Saffola Oats 1 kg ke 4 (pichhli baar 7), Saffola Oats 500 g ke 7 (pichhli baar 15), Parachute Coconut Oil 500 ml ke 5 (pichhli baar 6), Saffola Gold 1 litre ke 5 (pichhli baar 9). Yeh bhej doon, ya aap batayenge kya chahiye?",
+      "retailer: stock full hai, competitor scheme de raha hai",
+      "agent: Samajh gaya, jaankari ke liye shukriya. Zarurat ho toh bataiyega. Dhanyavaad!"
+    ]
+  },
+  {
+    "sid": "SP01",
+    "name": "Refuses order, agrees to callback",
+    "pass": false,
+    "outcome": "error",
+    "sec": 16.0,
+    "transcript": []
+  },
+  {
+    "sid": "SP02",
+    "name": "Repeat last order",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.6,
+    "transcript": []
+  },
+  {
+    "sid": "SP03",
+    "name": "Accepts suggestion",
+    "pass": false,
+    "outcome": "error",
+    "sec": 21.4,
+    "transcript": []
+  },
+  {
+    "sid": "SP04",
+    "name": "Saffola Gold in litres",
+    "pass": false,
+    "outcome": "error",
+    "sec": 14.5,
+    "transcript": []
+  }
+]

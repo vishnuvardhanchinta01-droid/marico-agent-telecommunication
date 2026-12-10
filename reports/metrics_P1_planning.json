@@ -1,0 +1,84 @@
+{
+  "phase": "P1_planning",
+  "generated_at": "2026-12-08T04:11:26+00:00",
+  "latency": {
+    "plan_all_retailers_batch": {
+      "n": 5,
+      "mean_ms": 1.741,
+      "p50_ms": 1.707,
+      "p95_ms": 1.838,
+      "max_ms": 1.846
+    },
+    "brief_per_retailer": {
+      "n": 97,
+      "mean_ms": 0.02,
+      "p50_ms": 0.02,
+      "p95_ms": 0.028,
+      "max_ms": 0.048
+    }
+  },
+  "cost": {
+    "lines": {},
+    "total_inr": 0.0,
+    "complete": true
+  },
+  "values": {
+    "retailers_total": 100,
+    "retailers_eligible": 97,
+    "retailers_excluded": {
+      "R001": [
+        "do_not_call"
+      ],
+      "R025": [
+        "do_not_call"
+      ],
+      "R082": [
+        "do_not_call"
+      ]
+    },
+    "calls_per_window": {
+      "10:00-12:00": 12,
+      "12:00-14:00": 28,
+      "15:00-17:00": 18,
+      "17:00-19:00": 39
+    },
+    "peak_window_share": 0.402,
+    "basket_vs_typical_order_median": 0.65,
+    "basket_vs_typical_order_p10_p90": [
+      0.21,
+      1.18
+    ],
+    "naive_sum_of_last_orders_vs_typical_median": 2.54,
+    "lines_per_brief_mean": 3.36,
+    "briefs_with_zero_lines": 0,
+    "total_planned_order_value_inr": 344868,
+    "planned_value_by_distributor_inr": {
+      "D001": 22032,
+      "D002": 34876,
+      "D003": 39104,
+      "D004": 43312,
+      "D005": 32464,
+      "D006": 31248,
+      "D007": 40928,
+      "D008": 34392,
+      "D009": 31024,
+      "D010": 35488
+    },
+    "briefs_with_cross_sell": 60,
+    "cross_sell_by_mechanic": {
+      "cross_category": 30,
+      "replenishment": 19,
+      "trade_up": 11
+    },
+    "constrained_distributor_sku_pairs_in_plan": 17,
+    "fill_rate_top25pct_priority_allocation": 0.983,
+    "fill_rate_top25pct_first_come": 0.952,
+    "fill_rate_all_priority_allocation": 0.939,
+    "brief_size_chars_median": 1721,
+    "brief_size_tokens_est_median": 430
+  },
+  "notes": [
+    "Token estimate = chars/4; replaced by real token counts once the LLM is connected (P3).",
+    "No call history in data: cool-off and unanswered-call penalty are configured but inactive."
+  ]
+}

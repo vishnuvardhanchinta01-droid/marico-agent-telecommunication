@@ -1,0 +1,94 @@
+{
+  "phase": "P3_conversation",
+  "generated_at": "2026-12-08T04:21:52+00:00",
+  "latency": {
+    "reply_wording": {
+      "n": 363,
+      "mean_ms": 0.004,
+      "p50_ms": 0.003,
+      "p95_ms": 0.007,
+      "max_ms": 0.014
+    },
+    "turn_understanding": {
+      "n": 291,
+      "mean_ms": 0.195,
+      "p50_ms": 0.158,
+      "p95_ms": 0.341,
+      "max_ms": 4.545
+    },
+    "engine_and_dialogue": {
+      "n": 291,
+      "mean_ms": 0.103,
+      "p50_ms": 0.028,
+      "p95_ms": 0.269,
+      "max_ms": 2.453
+    },
+    "turn_total_text_mode": {
+      "n": 291,
+      "mean_ms": 0.305,
+      "p50_ms": 0.206,
+      "p95_ms": 0.568,
+      "max_ms": 4.605
+    }
+  },
+  "cost": {
+    "lines": {
+      "llm_per_1k_input_tokens": {
+        "usage": 0,
+        "price_inr": null,
+        "cost_inr": null
+      }
+    },
+    "total_inr": null,
+    "complete": false
+  },
+  "values": {
+    "scenarios_pass_official": "19/19",
+    "scenarios_pass_with_surprise": "23/23",
+    "runs_per_scenario": 3,
+    "pass_by_scenario": {
+      "CS01": "3/3",
+      "CS02": "3/3",
+      "CS03": "3/3",
+      "CS04": "3/3",
+      "CS05": "3/3",
+      "CS06": "3/3",
+      "CS07": "3/3",
+      "CS08": "3/3",
+      "CS09": "3/3",
+      "CS10": "3/3",
+      "CS11": "3/3",
+      "CS12": "3/3",
+      "CS13": "3/3",
+      "CS14": "3/3",
+      "CS15": "3/3",
+      "CS16": "3/3",
+      "CS17": "3/3",
+      "CS18": "3/3",
+      "CS19": "3/3",
+      "SP01": "3/3",
+      "SP02": "3/3",
+      "SP03": "3/3",
+      "SP04": "3/3"
+    },
+    "turns_per_call_mean": 4.22,
+    "turns_per_order_call_mean": 5.5,
+    "clarification_rate_per_turn": 0.041,
+    "est_call_length_sec_median_order_calls": 82.0,
+    "est_call_length_sec_max": 96,
+    "outcomes": {
+      "callback": 2,
+      "dnc": 1,
+      "escalated": 1,
+      "insight": 1,
+      "no_order": 3,
+      "order_placed": 14,
+      "wrong_person": 1
+    },
+    "llm_tokens_per_call": "0 (rule-based stand-in; real counts once the LLM key is added)"
+  },
+  "notes": [
+    "Call length estimated at 2.5 agent words/s plus 3.0s per retailer turn; replaced by measured audio duration in P5.",
+    "Latency is text mode without an LLM: it is the engine's share of the 1.5 s budget."
+  ]
+}

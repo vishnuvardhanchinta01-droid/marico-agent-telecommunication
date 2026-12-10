@@ -1,0 +1,42 @@
+{
+  "phase": "P4b_simulated_calls_groq",
+  "generated_at": "2026-12-08T06:52:10+00:00",
+  "latency": {
+    "reply_wording": {
+      "n": 4,
+      "mean_ms": 14574.76,
+      "p50_ms": 14572.226,
+      "p95_ms": 14599.201,
+      "max_ms": 14603.835
+    }
+  },
+  "cost": {
+    "lines": {},
+    "total_inr": 0.0,
+    "complete": true
+  },
+  "values": {
+    "calls": 4,
+    "rule_check_pass": "3/4",
+    "rule_check_failures": {
+      "SIM001": [
+        "no callback record"
+      ]
+    },
+    "conversion_all_calls": 0.0,
+    "conversion_willing_personas": 0.0,
+    "cross_sell_offered": 0,
+    "cross_sell_accepted": 0,
+    "escalation_rate": 0.0,
+    "outcomes": {
+      "None": 4
+    },
+    "turns_per_call_mean": 0.25,
+    "wall_sec_per_call_median": 29.2,
+    "llm_cost_per_call_inr": 0.0
+  },
+  "notes": [
+    "Simulated retailers (LLM-played, Hindi) \u2014 directional, not proof of impact.",
+    "Per-turn agent latency = nlu + nlg LLM calls + engine; voice adds STT/TTS in P5."
+  ]
+}
